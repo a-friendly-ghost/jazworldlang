@@ -379,7 +379,7 @@ weightidea @V:
   [-long +heavy] [+long -heavy]  [+heavy] => [+long] [-long] [+heavy] / [-long -heavy] _
   [+long]  [-long +heavy] [+heavy] => [-long] [+long] [+heavy] # / ???
 
-  [-long +heavy -stress] [+long]  [+heavy] => [+long] [-long] [+heavy] / _ $ # might be other environments too
+  [-long +heavy -stress] [+long]  [+heavy] => [-long] [-long] [+heavy] / _ $ # might be other environments too
   [-long +heavy +stress] [+long -heavy]  [+heavy] => [-long] [-long] [+long] / _ $ # might be other environments too
 weightidea-setdown:
   [+heavy] => [-heavy]  
