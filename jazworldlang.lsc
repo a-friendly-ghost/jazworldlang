@@ -186,7 +186,12 @@ tensenessharmonytimefull @V rtl:
 backnessharmonytimefull @V rtl:
   {y, ø} => {u, o} / {_ @V* {u, o}, {u, o} @V* _}
   {u, o} => {y, ø} / {_ @V* {y, ø}, {y, ø} @V* _}
-  
+
+# only applies to laxes
+roundingharmonytimefull @V rtl:
+  {ɪ, ε} => {ʏ, œ} / {_ V* {ʏ, œ}, {ʏ, œ} V* _}
+  {ʏ, œ} => {ɪ, ε} / {_ V* {ɪ, ε}, {ɪ, ε} V* _}
+
 romanizer-italic:
   [+rootconso] => [-rootconso]
   Then: [+classconso] => [-classconso]
