@@ -170,7 +170,7 @@ epentheticemaybequestionmark:
   * => e / @C _ @C $
 
 # fuckshitupandhavetoredoeverything: # the name of this sound change ended up being, fortunately, very inaccurate !
-#   {a, e, i, o, u}$1 => {e, i, e, a, o} / $1 @C+ _ // {$1 @C+ $1 @C+ _, _ [+classconso], [+rootconso] _ [+rootconso]}
+#   {a, e, i, o, u}$1 => {o, i, e, u, o} / $1 @C+ _ // {$1 @C+ $1 @C+ _, _ [+classconso], [+rootconso] _ [+rootconso]}
 # # hey wait, i just realized that this is just "toomanysamevowelfix"
 # # i sort of just, independently had the same idea for a sound change twice
 # # and didn't realise it
