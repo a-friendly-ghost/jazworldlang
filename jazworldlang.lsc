@@ -16,7 +16,7 @@ Diacritic ʷ [+labialised]
 
 Diacritic ́  (floating) [+rootconso]
 
-Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f}
+Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ}
 Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
 
 Class tense {a, ɑ, e, i, o, u, y, ø}
@@ -97,6 +97,7 @@ gonnaneedtheseforlater:
 vowellossagain ltr:
   @V&[-long -stress] => * / @C _ @C // {{@C, $} @C _, _ @C {@C, $}}
 
+# low key don't like the phonaesthetics of the outcome of this sound change
 epenthetichmaybequestionmark:
   * => h / @V _ @V
 #  * => j / @V _ e
@@ -154,10 +155,16 @@ lengthisback:
 # all consonant shifts put here temporarily. TBD when they actually happen.
 
 misc:
-  {b, ŋ} => {p, n}
+  {b, ŋ, w, j} => {p, n, ɸ, ʃ}
 
 f-stuff-aintthatthenameofthatcanceledvalvegame:
   {pʰ, ɸ} => f
+
+ooh-thismightbefunny:
+  {tʰ, cʰ} => {c, s}
+
+thingy:
+  ʃ => č
 
 theheningandqening:
   {x, xʷ, χ, q} => {h, hʷ, h, k}
@@ -166,11 +173,15 @@ nuhuhnotallowed:
   [+labialised] => [-labialised] / _ @C
 
 hebrewstyleconditionalconsos:
-  {p, t, l} => {f, d, r} / {@V, $} _ @V
+  {p, t, l} => {f, d, r} / @V _ @V
 
 solidifyinroots:
-  {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // {@V, $} _ @V
+  {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // @V _ @V
 
+
+
+funny @V:
+  [+long] [-long] [-long] => [-long] [+long] [-long]
 
 
 Syllables:
