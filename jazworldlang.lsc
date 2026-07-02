@@ -19,7 +19,7 @@ Diacritic ́  (floating) [+rootconso]
 Diacritic ̂  (floating) [+classconso]
 
 Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ, v, ʒ}
-Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
+Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ, æ, ꜵ}
 
 Class tense {a, ɑ, e, i, o, u, y, ø}
 Class lax   {ə, ə, ε, ɪ, ɔ, ʊ, ʏ, œ}
@@ -35,7 +35,7 @@ Syllables:
 #  @C => * / @C @V _ {$, .}
 
 doubles cleanup:
-  @C$1 $1 => [+gem] *
+  @C$1&[-rootconso] $1 => [+gem] *
 
 stressfuckcleanup:
   @C* [-stress] @C* => [-stress] [-stress] [-stress] / . _ .
@@ -55,9 +55,9 @@ nootherwayaboutit:
 
 meta:
   @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ @C // {$2 _, @C @C _}
-  Then: # needed for noun-adj plurals to work
+meta2: # needed for noun-adj plurals to work
   @V$1 @C$2 @V$3 @C$4 => $2 $1 $4 $3 / @V @C&[-gem] _ @C // {$2 _, @C @C _}
-  Then: # this might fix 3 conso roots ??
+meta3: # this might fix 3 conso roots ??
   @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ // {$2 _, @C @C _}
 
 #vowellossiguess ltr:
@@ -70,6 +70,10 @@ whentheglottalfricativesayssorrycallthathapology:
   #Then: # needed for noun-adj plurals to work
   #@C&[+rootconso]$1 @V$2 $1 @V => @C [+long] * * / _ @C 
 
+# romanizer-allformssameshaperoot:
+#   [+classconso] => [-classconso]
+#   [+rootconso] => [-rootconso]
+
 # oh you can also do any sound changes to do with changing how common different sounds are here
 # bc all forms of a word will have the root in the exact same shape at this point,
 # u can do anything conditional between consonants and vowels that you need to here
@@ -78,11 +82,17 @@ whentheglottalfricativesayssorrycallthathapology:
 # update : it might be needed for regularisation
 # update : it is needed for regularisation !
 epenthetichmaybequestionmark:
- * => h / @V _ a # consider changing to x ?
- * => j / @V _ e
- * => j / @V _ i
- * => w / @V _ o
- * => w / @V _ u
+ * => h / [+rootconso] @V _ a [+rootconso] # consider changing to x ?
+ * => j / [+rootconso] @V _ e [+rootconso]
+ * => j / [+rootconso] @V _ i [+rootconso]
+ * => w / [+rootconso] @V _ o [+rootconso]
+ * => w / [+rootconso] @V _ u [+rootconso]
+
+vowelhiatusfix:
+  @V&[+stress] @V => @V *
+  @V @V&[+stress] => * @V
+  Then:
+  @V @V => @V *
 
 more-s:
   {x} => ʃ / _ {i, e}
@@ -114,12 +124,10 @@ asplengthstuff:
 # ref: A
 okayfuckthisisgonnabedifficulttofigureout:
   @V => [+long] / _ [+rootconso] {@C, $} // _ [+classconso]
+  @V => [+long] / _ [+aspirated -rootconso] {@C, $}
 
 justanaestheticthing:
   @V&[+long] [+rootconso] (@C?)$1 @V&[-long] => [-long] [+rootconso] $1 [+long] / $ _ // _ @C* [+long] @C* [+long]
-
-epentheticemaybequestionmark:
-  * => e / @C _ @C $
 
 metamoreaintthatthewordforyourpartnerspartner:
   @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
@@ -132,6 +140,13 @@ hebrewstyleconditionalconsos:
   {p, t, l} => {f, d, r} / @V _ @V
   r => l // @V _ @V
 #  {k, x} => {kʷ, xʷ} / _ {u, o}
+
+gemepen:
+  @V$1 @C * @C&[+gem] => @V @C $1 @C
+
+# romanizer-beforestressreset:
+#   [+classconso] => [-classconso]
+#   [+rootconso] => [-rootconso]
 
 stressreset:
   [+stress] => [-stress]
@@ -151,8 +166,25 @@ setdown:
   [+heavy] => [-heavy]
 
 vowellossagain ltr:
+  @V&[-long -stress]$1 @C&[-gem] @V&[-long -stress] => * @C $1 / @C _ // {{@C, $} @C _, _ [+classconso]}
   @V&[-long -stress] => * / @C _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
 
+justthrowingstuffoutthere:
+  @V => * / <syl>&[+stress] . @C _ @C $
+
+epentheticemaybequestionmark:
+  * => e / @C _ @C $
+
+# fuckshitupandhavetoredoeverything: # the name of this sound change ended up being, fortunately, very inaccurate !
+#   {a, e, i, o, u}$1 => {e, i, e, a, o} / $1 @C+ _ // {$1 @C+ $1 @C+ _, _ [+classconso], [+rootconso] _ [+rootconso]}
+# # hey wait, i just realized that this is just "toomanysamevowelfix"
+# # i sort of just, independently had the same idea for a sound change twice
+# # and didn't realise it
+# # i'm keeping both lol
+
+# romanizer-beforeharmony:
+#   [+classconso] => [-classconso]
+#   [+rootconso] => [-rootconso]
 
 # harmony time !!
 
@@ -169,41 +201,61 @@ gonnaneedtheseforlater:
 umlaut @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / _ {i, ɪ}
 
-twoandahalfheightharmonies @V:
-  {ε, ɔ} => {a, ɑ} / {_ @V* a&[+stress], a&[+stress] @V* _}
-  a => ε / {_ @V* {ε, ɔ}&[+stress], {ε, ɔ}&[+stress] @V* _}
-  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
-  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
-  
+forwardsuperumlaut @V:
+  {u, ʊ, o, ɔ, a} => {y, ʏ, ø, œ, æ} / {i, ɪ}&[+stress] @V* _
+
 tensenessharmonytime @V:
   @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
+  #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ}&[+stress], {a, ɑ}&[+stress] @V* _}
   @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
+  #{i, y, u} => {ɪ, ʏ, ʊ}   / {_ @V* @lax&[+stress]&!{ε, ɔ},   @lax&[+stress]&!{ε, ɔ}   @V* _}
 
 backnessharmonytime @V:
   {y, ʏ, ø, œ} => {u, ʊ, o, ɔ} / {_ @V* {u, ʊ, o, ɔ}&[+stress], {u, ʊ, o, ɔ}&[+stress] @V* _}
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / {_ @V* {y, ʏ, ø, œ}&[+stress], {y, ʏ, ø, œ}&[+stress] @V* _}
 
-twoandahalfheightharmoniesfull @V rtl:
-  {ε, ɔ} => {a, ɑ} / {_ @V* a, a @V* _}
-  a => ε / {_ @V* {ε, ɔ}, {ε, ɔ} @V* _}
-  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}, {i, y, u} @V* _}
-  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
-  
-tensenessharmonytimefull @V rtl:
+twoandahalfheightharmonies @V:
+  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}&[+stress], {a, ɑ, e, o}&[+stress] @V* _} # ε here is æ
+  a => æ / {_ @V* {æ, ꜵ}&[+stress], {æ, ꜵ}&[+stress] @V* _}
+  ɑ => ꜵ / {_ @V* {æ, ꜵ}&[+stress], {æ, ꜵ}&[+stress] @V* _}
+
+  # also needs the reverse condition. i think this is a byproduct of the order of these sound changes
+  a => æ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+  ɑ => ꜵ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}&[+stress], {i, y, u, ε, æ, ꜵ}&[+stress] @V* _}
+  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
+
+tensenessharmonytimefull @V rtl propagate:
   @lax   => @tense / {_ @V* @tense, @tense @V* _}
+  #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ}, {a, ɑ} @V* _}
   @tense => @lax   / {_ @V* @lax,   @lax   @V* _}
+  #{i, y, u} => {ɪ, ʏ, ʊ}   / {_ @V* @lax&!{ε, ɔ},   @lax&!{ε, ɔ}   @V* _}
 
 # prev applies to tense and lax for variety, but actual backness harmony applies only to tenses
-backnessharmonytimefull @V rtl:
+backnessharmonytimefull @V rtl propagate:
   {y, ø} => {u, o} / {_ @V* {u, o}, {u, o} @V* _}
   {u, o} => {y, ø} / {_ @V* {y, ø}, {y, ø} @V* _}
 
 # only applies to laxes
-roundingharmonytimefull @V rtl:
+roundingharmonytimefull @V rtl propagate:
   {ɪ, ε} => {ʏ, œ} / {_ V* {ʏ, œ}, {ʏ, œ} V* _}
   {ʏ, œ} => {ɪ, ε} / {_ V* {ɪ, ε}, {ɪ, ε} V* _}
 
+twoandahalfheightharmoniesfull @V rtl propagate:
+  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}, {a, ɑ, e, o} @V* _} # ε here is æ
+  a => æ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
+  ɑ => ꜵ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
 
+  a => æ / {_ @V* {i, y, u}, {i, y, u} @V* _}
+  ɑ => ꜵ / {_ @V* {i, y, u}, {i, y, u} @V* _}
+
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}, {i, y, u, ε, æ, ꜵ} @V* _} // {_ @V* {e, ø, o}, {e, ø, o} @V* _} # prevents endless loops of propagate
+  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
+  
+bwomp:
+  æ => ε
+  ꜵ => ɔ
 
 romanizer-italic:
   [+rootconso] => [-rootconso]
@@ -221,11 +273,15 @@ greatvowelshift:
   {a, ɑ, i, y, u, e, o, ø, ə, ε, ɪ, ɔ, ʊ, ʏ, œ} => {a, a, e, i, u, i, u, o, a, e, e, o, o, u, o}
 
 lengthisback:
-  @V&[-long] @C&[+gem] => [+long] [-gem] / _ @V
+  @V&[-long -stress] @C&[+gem] => [+long] [-gem] / _ @V # V C: V
   Then:
-  @C&[+gem] @V&[-long] => [-gem] [+long] / @V _
+  @C&[+gem] @V&[-long] => [-gem] [+long] / @C _ # C C: V
   Then:
-  @V&[-long] @C&[+gem] => [+long] [-gem]
+  @C&[+gem] @V&[-long] => [-gem] [+long] # C: V
+  Then:
+  @V&[-long] @C&[+gem] => [+long] [-gem] # V C:
+  Then:
+  @V&[-long] @C @C&[+gem] => [+long] [-gem] [-gem] # V C C:
   Then:
   @C&[+gem] => [-gem]
 
@@ -310,7 +366,7 @@ nuhuhnotallowed cleanup:
 
 solidifyinroots:
   {k, h}&[+rootconso] => {kʷ, hʷ} / {@V, $} _ @V
-  {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // @V _ @V
+  {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // {@V, $} _ @V
 
 # be weary of possible implications from this being ltr or rtl
 funny rtl:
@@ -324,18 +380,20 @@ funnytwo:
 # $V̄CVCC<syl><syl> → VCV̄CC ...
 
 funnythree:
-  @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $}
+  @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $} // $ @C _
 # plaintext description of this change :
 # <short, open syl> <long, open syl> <short, closed syl> → <long, open> <short open> ...
 
 weightidea-setup:
   @V&[-long] => [+heavy] / _ @C {@C, $}
 weightidea @V:
-  [+long]  [+heavy] [+long]  => [-long] [+long] [+long]  / _ [-long]
-  [+long]  [+long]  [+heavy] => [+long] [-long] [+long]  / _ {[-long -heavy], $}
-  [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / [-long -heavy] _
-  [+long]  [+heavy] [+heavy] => [-long] [+long] [+heavy] # / ???
-  [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / _ $ # might be other environments too
+  [+long -heavy]  [-long +heavy] [+long]  => [-long] [+long] [+long]  / _ [-long]
+  [+long -heavy]  [+long]  [-long +heavy] => [+long] [-long] [+long]  / _ {[-long -heavy], $}
+  [-long +heavy] [+long -heavy]  [+heavy] => [+long] [-long] [+heavy] / [-long -heavy] _
+  [+long]  [-long +heavy] [+heavy] => [-long] [+long] [+heavy] # / ???
+
+  [-long +heavy -stress] [+long]  [+heavy] => [+long] [-long] [+heavy] / _ $ # might be other environments too
+  [-long +heavy +stress] [+long -heavy]  [+heavy] => [-long] [-long] [+long] / _ $ # might be other environments too
 weightidea-setdown:
   [+heavy] => [-heavy]  
 
