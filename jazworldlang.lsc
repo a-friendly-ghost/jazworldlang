@@ -270,9 +270,9 @@ funnythree:
 weightidea-setup:
   @V&[-long] => [+heavy] / _ @C {@C, $}
 weightidea @V:
-  [+long]  [+heavy] [+long] => [-long] [+long] [+long]
-  [+long]  [+long]  [+heavy] => [+long] [-long] [+long] / _ [-long -heavy]
-  [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy]
+  [+long]  [+heavy] [+long]  => [-long] [+long] [+long]  / _ [-long -heavy]
+  [+long]  [+long]  [+heavy] => [+long] [-long] [+long]  / _ [-long -heavy]
+  [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / [-long -heavy] _
 weightidea-setdown:
   [+heavy] => [-heavy]  
 
