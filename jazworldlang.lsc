@@ -93,18 +93,34 @@ epenthetichmaybequestionmark:
 # harmony time !!
 
 nomorelengthgetouttahere:
-  [+long] => [-long]
-
+  [+long] @C => [-long] [+gem] / _ @V
+  Else:
+  @C [+long] => [+gem] [-long] / @V _
+  Else:
+  [+long] @C => [-long] [+gem]
 
 umlaut @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / _ {i, ɪ}
 
+twoandahalfheightharmonies @V:
+  {ε, ɔ} => {a, ɑ} / {_ @V* a&[+stress], a&[+stress] @V* _}
+  a => ε / {_ @V* {ε, ɔ}&[+stress], {ε, ɔ}&[+stress] @V* _}
+  Then:
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
+  
 tensenessharmonytime @V:
   @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
   @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
+  
+romanizer-italic:
+  unchanged
 
+greatvowelshift:
+  {a, ɑ, i, y, u, e, o, ø, ə, ε, ɪ, ɔ, ʊ, ʏ, œ} => {a, a, e, i, u, i, u, o, a, e, e, o, o, u, o}
 
-
+lengthisback:
+  @V [+gem] => [+long] [-gem]
 
 
 
