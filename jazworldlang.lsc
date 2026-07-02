@@ -192,9 +192,20 @@ roundingharmonytimefull @V rtl:
   {ɪ, ε} => {ʏ, œ} / {_ V* {ʏ, œ}, {ʏ, œ} V* _}
   {ʏ, œ} => {ɪ, ε} / {_ V* {ɪ, ε}, {ɪ, ε} V* _}
 
-romanizer-italic:
+
+# TEMP
+Syllables:
+  clear
+doubles:
+  off
+#romanizer-italic:
+italic:
   [+rootconso] => [-rootconso]
   Then: [+classconso] => [-classconso]
+  Then: [+stress] => [-stress]
+  Then: {ε, ɪ, ɔ, ʊ, ʏ, œ} => {ẹ, ị, ọ, ụ, ỵ, ø̣}
+  Then: @C&[+gem]$1 * => [-gem] $1
+  Then: [+gem] => [-gem]
 
 thisneedstohappenhereoops:
   {k, x} => {kʷ, xʷ} / _ {ɑ, y, u, o, ø, ɔ, ʊ, ʏ, œ}
