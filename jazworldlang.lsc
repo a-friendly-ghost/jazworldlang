@@ -206,12 +206,8 @@ forwardsuperumlaut @V:
 
 twoandahalfheightharmonies @V:
   #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ, e, o}&[+stress], {a, ɑ, e, o}&[+stress] @V* _} # ε here is æ
-  a => æ / {_ @V* {æ, ꜵ}&[+stress], {æ, ꜵ}&[+stress] @V* _}
-  ɑ => ꜵ / {_ @V* {æ, ꜵ}&[+stress], {æ, ꜵ}&[+stress] @V* _}
-
-  # also needs the reverse condition. i think this is a byproduct of the order of these sound changes
-  a => æ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
-  ɑ => ꜵ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+  a => æ / {_ @V* {ε, ɔ, æ, ꜵ}&[+stress], {ε, ɔ, æ, ꜵ}&[+stress] @V* _}
+  ɑ => ꜵ / {_ @V* {ε, ɔ, æ, ꜵ}&[+stress], {ε, ɔ, æ, ꜵ}&[+stress] @V* _}
 
   {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}&[+stress], {i, y, u, ε, æ, ꜵ}&[+stress] @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
@@ -228,11 +224,8 @@ backnessharmonytime @V:
 
 twoandahalfheightharmoniesfull @V rtl propagate:
   #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ, e, o}, {a, ɑ, e, o} @V* _} # ε here is æ
-  a => æ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
-  ɑ => ꜵ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
-
-  a => æ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
-  ɑ => ꜵ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+  a => æ / {_ @V* {ε, ɔ, æ, ꜵ}, {ε, ɔ, æ, ꜵ} @V* _}
+  ɑ => ꜵ / {_ @V* {ε, ɔ, æ, ꜵ}, {ε, ɔ, æ, ꜵ} @V* _}
 
   {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}, {i, y, u, ε, æ, ꜵ} @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
