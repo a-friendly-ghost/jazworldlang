@@ -226,7 +226,7 @@ lengthisback:
 doubles:
   off
 redoubles:
-  @C&[+gem]$1 => [-gem] $1
+  @C&[+gem]$1 * => [-gem] $1
   Then: [+gem] => [-gem]
 
 
@@ -254,30 +254,49 @@ misc:
   ŋ n => n k
   j ʃ => k ʃ
   {ʃ j, j j} => ʃ k
-  
+
+theheningandqening:
+  {x, xʷ, χ} => {h, hʷ, h} // {{x, xʷ, χ} _, _ {x, xʷ, χ}}
+  q => k // {{q, k} _, _ {q, k}}
+  Then: # aforementioned different outcomes
+  {x, xʷ, χ} => {ʃ, ɸ, k} / {{x, xʷ, χ} _, _ {x, xʷ, χ}}
+  q k => n k
+  k q => k n
+  q q => n k
+
 f-stuff-aintthatthenameofthatcanceledvalvegame:
   pʰ => f // {{f, pʰ} _, _ {f, pʰ}}
   ɸ => v // {{ɸ, v} _, _ {ɸ, v}}
   Then: # aforementioned different outcomes
-  pʰ pʰ => p f # more like pʰpʰ => ppʰ way earlier
+  pʰ pʰ => k p # pʰ pʰ => ʔ pʰ => k p
   f pʰ => h p
+  pʰ f => p v
   f f => h v
   
-  
-
 ooh-thismightbefunny:
-  {tʰ, cʰ} => {c, s}
-
+  tʰ => c // {{tʰ, c} _, _ {tʰ, c}}
+  cʰ => s // {{cʰ, s} _, _ {cʰ, s}}
+  Then: # aforementioned different outcomes
+  {tʰ, c} {tʰ, c} => c t
+  {cʰ, s} cʰ => s c
+  cʰ s => c s
+  s s => s c
+  
 theseonesdontfricatelol:
-  kʰ => k
-  čʰ => č
+  kʰ => k // {{kʰ, k} _, _ {kʰ, k}}
+  čʰ => č // {{čʰ, č} _, _ {čʰ, č}}
+  Then: # aforementioned different outcomes
+  kʰ {kʰ, k} => č k
+  k k => n k
+  k kʰ => n k
 
 thingy:
-  ʃ => č
-  ʒ => c
-
-theheningandqening:
-  {x, xʷ, χ, q} => {h, hʷ, h, k}
+  ʃ => č // {{ʃ, č} _, _ {ʃ, č}}
+  #ʒ => c // {{ʒ, c} _, _} # i don't think ʒ exists in my sound changes anymore
+  Then: # aforementioned different outcomes
+  č {č, ʃ} => k č
+  ʃ ʃ => k c # ʃ ʃ => ʔ ʃ => k c
+  ʃ č => c č
 
 nuhuhnotallowed cleanup:
   [+labialised] => [-labialised] / _ {@C, u}
@@ -326,7 +345,7 @@ ortho:
   kʷ => qu
   hʷ => hu
   č => ch
-  c => ts
+  c => tz
 
 # for outputting words for frequency analysis only
 # doubles:
