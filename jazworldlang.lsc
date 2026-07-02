@@ -1,12 +1,14 @@
 Feature +aspirated
 Feature +gem
 Feature +long
+Feature +heavy
 Feature (syllable) +stress
 
 Diacritic ʰ [+aspirated]
 Diacritic ː (floating) [+gem]
 Diacritic ̄  (floating) [+long]
 Diacritic ˈ (before) [+stress]
+Diacritic ² (floating) [+heavy]
 
 Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h}
 Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ}
@@ -37,8 +39,8 @@ nootherwayaboutit:
 meta:
   @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ @C // $2 _
 
-vowellossiguess rtl:
-  @V => * / @C$1 _ @C // {@C @C _, _ @C @C, _ $1}
+#vowellossiguess ltr:
+#  @V => * / @C$1 _ @C // {@C @C _, _ @C @C, _ $1}
 
 # dunno if im keeping the lengthening in these. feels a little transparent that it came from redup originally
 whentheglottalfricativesayssorrycallthathapology:
@@ -54,15 +56,25 @@ epentheticcopyvowelquestionmark:
   * * => $1 ★ / $ @C _ @C @V$1
   Then: @V ★ => [-long] *
 
-stressagain:
+metamoreaintthatthewordforyourpartnerspartner:
+  @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
+
+stressreset:
   [+stress] => [-stress]
-  Then: <syl> => [+stress] / $ <syl> _
 
-longvowelspullstressback @V:
+stressnew: 
+  <syl> => [+stress] / $ <syl> _
+
+annoying-fucking cleanup:
+  <syl>&[+stress] => [-stress] / <syl>&[+stress] _
+
+setup:
+  @V => [+heavy] / _ @C @C
+longvowelsorcodaspullstressback @V:
   [+long -stress] [-long +stress] => [+stress] [-stress]
-
-initialvowelpulllsstressbackquestionmark @V:
-  @V [+stress] => [+stress] [-stress] / $ _
+  Else: [-stress +heavy] [+stress] => [+stress] [-stress]
+setdown:
+  [+heavy] => [-heavy]
 
 gonnaneedtheseforlater:
   @tense&[-long] => @lax // _ @C {@C, $}
