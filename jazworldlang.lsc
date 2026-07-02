@@ -57,6 +57,8 @@ meta:
   @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ @C // {$2 _, @C @C _}
   Then: # needed for noun-adj plurals to work
   @V$1 @C$2 @V$3 @C$4 => $2 $1 $4 $3 / @V @C&[-gem] _ @C // {$2 _, @C @C _}
+  Then: # this might fix 3 conso roots ??
+  @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ // {$2 _, @C @C _}
 
 #vowellossiguess ltr:
 #  @V => * / @C$1 _ @C // {@C @C _, _ @C @C, _ $1}
@@ -65,12 +67,22 @@ whentheglottalfricativesayssorrycallthathapology:
   @V @C&[+rootconso]$1 => [+long] * / $1&[+rootconso] @V? @C? _ // {_ $, _ @V}
   # can remove second one if needed ↓
   Then: @V @C&[-rootconso]$1 => [+long] * / $1&[-rootconso] @V? @C? _
-  Then: # needed for noun-adj plurals to work
-  @C&[+rootconso]$1 @V$2 $1 @V => @C [+long] * * / _ @C 
+  #Then: # needed for noun-adj plurals to work
+  #@C&[+rootconso]$1 @V$2 $1 @V => @C [+long] * * / _ @C 
 
 # oh you can also do any sound changes to do with changing how common different sounds are here
 # bc all forms of a word will have the root in the exact same shape at this point,
 # u can do anything conditional between consonants and vowels that you need to here
+
+# low key don't like the phonaesthetics of the outcome of this sound change
+# update : it might be needed for regularisation
+# update : it is needed for regularisation !
+epenthetichmaybequestionmark:
+ * => h / @V _ a # consider changing to x ?
+ * => j / @V _ e
+ * => j / @V _ i
+ * => w / @V _ o
+ * => w / @V _ u
 
 more-s:
   {x} => ʃ / _ {i, e}
@@ -138,14 +150,8 @@ longvowelsorcodaspullstressback @V:
 setdown:
   [+heavy] => [-heavy]
 
-# low key don't like the phonaesthetics of the outcome of this sound change
-# update : it might be needed for regularisation
-epenthetichmaybequestionmark:
- * => h / @V _ a
- * => j / @V _ e
- * => j / @V _ i
- * => w / @V _ o
- * => w / @V _ u
+vowellossagain ltr:
+  @V&[-long -stress] => * / @C _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
 
 
 # harmony time !!
@@ -159,9 +165,6 @@ nomorelengthgetouttahere:
 
 gonnaneedtheseforlater:
   @tense => @lax // _ @C {@C, $}
-
-vowellossagain ltr:
-  @V&[-long -stress] => * / @C _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
 
 umlaut @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / _ {i, ɪ}
