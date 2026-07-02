@@ -1,24 +1,381 @@
-[LocalizedFileNames]
-jazworldlang (125).lsc=@jazworldlang (125).lsc,0
-afterstresschange.lsc=@afterstresschange.lsc,0
-beforestresschange.lsc=@beforestresschange.lsc,0
-jazworldlang (105).lsc=@jazworldlang (105).lsc,0
-jazworldlang (106).lsc=@jazworldlang (106).lsc,0
-jazworldlang (107).lsc=@jazworldlang (107).lsc,0
-jazworldlang (108).lsc=@jazworldlang (108).lsc,0
-jazworldlang (109).lsc=@jazworldlang (109).lsc,0
-jazworldlang (110).lsc=@jazworldlang (110).lsc,0
-jazworldlang (111).lsc=@jazworldlang (111).lsc,0
-jazworldlang (112).lsc=@jazworldlang (112).lsc,0
-jazworldlang (113).lsc=@jazworldlang (113).lsc,0
-jazworldlang (114).lsc=@jazworldlang (114).lsc,0
-jazworldlang (115).lsc=@jazworldlang (115).lsc,0
-jazworldlang (116).lsc=@jazworldlang (116).lsc,0
-jazworldlang (117).lsc=@jazworldlang (117).lsc,0
-jazworldlang (118).lsc=@jazworldlang (118).lsc,0
-jazworldlang (119).lsc=@jazworldlang (119).lsc,0
-jazworldlang (120).lsc=@jazworldlang (120).lsc,0
-jazworldlang (121).lsc=@jazworldlang (121).lsc,0
-jazworldlang (122).lsc=@jazworldlang (122).lsc,0
-jazworldlang (123).lsc=@jazworldlang (123).lsc,0
-jazworldlang (124).lsc=@jazworldlang (124).lsc,0
+Feature +aspirated
+Feature +gem
+Feature +long
+Feature weight(heavy, superheavy)
+Feature (syllable) +stress
+Feature +stressed
+Feature +labialised
+
+Feature +rootconso
+Feature +classconso
+
+Diacritic ʰ [+aspirated]
+Diacritic ː (floating) [+gem]
+Diacritic ̄  (floating) [+long]
+Diacritic ˈ (before) [+stress]
+Diacritic ² (floating) [heavy]
+Diacritic ³ (floating) [superheavy]
+Diacritic ʷ [+labialised]
+Diacritic ’ (floating) [+stressed]
+
+Diacritic ́  (floating) [+rootconso]
+Diacritic ̂  (floating) [+classconso]
+
+Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ, v, ʒ}
+Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
+
+Class tense {a, ɑ, e, i, o, u, y, ø}
+Class lax   {ə, ə, ε, ɪ, ɔ, ʊ, ʏ, œ}
+
+Syllables:
+  @C* @V // _ @C @C
+  @C* @V @C / _ @C
+  @C* @V @C* / _ $
+
+#what the fuck is this rule for i do not remember
+#all it does is break everything
+#penis:
+#  @C => * / @C @V _ {$, .}
+
+doubles cleanup:
+  @C$1 $1 => [+gem] *
+
+stress:
+  <syl> => [+stress] / _ <syl> $
+
+stress2:
+  @V&[+stress] => [+stressed]
+
+stresscleanup cleanup:
+  <syl> => [-stress]
+  Then: @V&[+stressed] => [+stress]
+
+stressfuck cleanup:
+  @C* [-stress] @C* => [-stress] [-stress] [-stress] / . _ .
+  
+
+# perform dissimilation of root consonants here
+
+
+# this propagate makes things more regular, but idk if i like the outputs more aesthetically
+waithaveiforgottentodothisthiswholetimewhat propagate:
+  [+rootconso]$1 [+rootconso]$2 @V$3 => $1 $3 $2 / _ [+rootconso] @V [+rootconso] // @C @C _
+
+nootherwayaboutit:
+  @C$1 @V $1 => [+gem] * * / @V _ @V
+
+meta:
+  @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ @C // {$2 _, @C @C _}
+
+metatwo: # needed for noun-adj plurals to work
+  @V$1 @C$2 @V$3 @C$4 => $2 $1 $4 $3 / @V @C&[-gem] _ @C // {$2 _, @C @C _}
+
+metathree: # this might fix 3 conso roots ??
+  @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ // {$2 _, @C @C _}
+
+#vowellossiguess ltr:
+#  @V => * / @C$1 _ @C // {@C @C _, _ @C @C, _ $1}
+
+whentheglottalfricativesayssorrycallthathapology:
+  @V @C&[+rootconso]$1 => [+long] * / $1&[+rootconso] @V? @C? _ // {_ $, _ @V}
+  # can remove second one if needed ↓
+  Then: @V @C&[-rootconso]$1 => [+long] * / $1&[-rootconso] @V? @C? _
+  #Then: # needed for noun-adj plurals to work
+  #@C&[+rootconso]$1 @V$2 $1 @V => @C [+long] * * / _ @C 
+
+# oh you can also do any sound changes to do with changing how common different sounds are here
+# bc all forms of a word will have the root in the exact same shape at this point,
+# u can do anything conditional between consonants and vowels that you need to here
+
+# low key don't like the phonaesthetics of the outcome of this sound change
+# update : it might be needed for regularisation
+# update : it is needed for regularisation !
+epenthetichmaybequestionmark:
+ * => h / @V _ a # consider changing to x ?
+ * => j / @V _ e
+ * => j / @V _ i
+ * => w / @V _ o
+ * => w / @V _ u
+
+more-s:
+  {x} => ʃ / _ {i, e}
+
+idkifthisisagoodidea:
+  {p, pʰ} => {t, tʰ} / { {b, w, ɸ} @C* @V* @C* _, _ @C* @V* @C* {b, w, ɸ}}
+
+more-ch:
+  {t, tʰ} => {č, čʰ} / _ {i, e}
+
+too-much-d:
+  d => n / {_ @C, @C _}
+  d&[+rootconso] => n
+
+
+
+# this might break everything. adding it here for aesthetic reasons, but do not hesitate to remove if it causes problems later
+toomanysamevowelfix @V ltr:
+  {a, e, i, o, u}$1 => {e, a, e, a, o} / $1 _ $1
+
+
+transfucknologisation:
+  @V [+gem] => [+long] [-gem]
+
+asplengthstuff:
+  @V [+aspirated] => [+long] [-aspirated] / _ {@C, $}
+
+# ref: A
+okayfuckthisisgonnabedifficulttofigureout:
+  @V => [+long] / _ [+rootconso] {@C, $} // _ [+classconso]
+
+justanaestheticthing:
+  @V&[+long] [+rootconso] (@C?)$1 @V&[-long] => [-long] [+rootconso] $1 [+long] / $ _ // _ @C* [+long] @C* [+long]
+
+metamoreaintthatthewordforyourpartnerspartner:
+  @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
+
+epentheticcopyvowelquestionmark:
+  * * => $1 ★ / $ _ @C @C @V$1
+  Then: @V ★ => [-long] *
+
+hebrewstyleconditionalconsos:
+  {p, t, l} => {f, d, r} / @V _ @V
+  r => l // @V _ @V
+#  {k, x} => {kʷ, xʷ} / _ {u, o}
+
+
+stressreset:
+  [+stress] => [-stress]
+
+stressnew: 
+  <syl> => [+stress] / $ <syl> _
+
+annoying-fucking cleanup:
+  <syl>&[+stress] => [-stress] / <syl>&[+stress] _
+
+setup:
+  @V => [heavy] / _ @C @C
+longvowelsorcodaspullstressback @V:
+  [+long -stress] [-long +stress] => [+stress] [-stress]
+  Else: [-stress heavy] [+stress] => [+stress] [-stress]
+setdown:
+  [heavy] => [*weight]
+
+vowellossagain ltr:
+  @V&[-long -stress] => * / @C _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
+
+justthrowingstuffoutthere:
+  @V => * / @V&[+stress] @C _ @C $
+
+epentheticemaybequestionmark:
+  * => e / @C _ @C $
+
+# harmony time !!
+
+nomorelengthgetouttahere:
+  [+long] @C => [-long] [+gem] / _ @V
+  Then:
+  @C [+long] => [+gem] [-long] / @V _
+  Then:
+  [+long] @C => [-long] [+gem]
+
+gonnaneedtheseforlater:
+  @tense => @lax // _ @C {@C, $}
+
+umlaut @V:
+  {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / _ {i, ɪ}
+
+twoandahalfheightharmonies @V:
+  {ε, ɔ} => {a, ɑ} / {_ @V* a&[+stress], a&[+stress] @V* _}
+  a => ε / {_ @V* {ε, ɔ}&[+stress], {ε, ɔ}&[+stress] @V* _}
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
+  
+tensenessharmonytime @V:
+  @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
+  @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
+
+backnessharmonytime @V:
+  {y, ʏ, ø, œ} => {u, ʊ, o, ɔ} / {_ @V* {u, ʊ, o, ɔ}&[+stress], {u, ʊ, o, ɔ}&[+stress] @V* _}
+  {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / {_ @V* {y, ʏ, ø, œ}&[+stress], {y, ʏ, ø, œ}&[+stress] @V* _}
+
+twoandahalfheightharmoniesfull @V rtl:
+  {ε, ɔ} => {a, ɑ} / {_ @V* a, a @V* _}
+  a => ε / {_ @V* {ε, ɔ}, {ε, ɔ} @V* _}
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}, {i, y, u} @V* _}
+  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
+  
+tensenessharmonytimefull @V rtl:
+  @lax   => @tense / {_ @V* @tense, @tense @V* _}
+  @tense => @lax   / {_ @V* @lax,   @lax   @V* _}
+
+# prev applies to tense and lax for variety, but actual backness harmony applies only to tenses
+backnessharmonytimefull @V rtl:
+  {y, ø} => {u, o} / {_ @V* {u, o}, {u, o} @V* _}
+  {u, o} => {y, ø} / {_ @V* {y, ø}, {y, ø} @V* _}
+
+# only applies to laxes
+roundingharmonytimefull @V rtl:
+  {ɪ, ε} => {ʏ, œ} / {_ V* {ʏ, œ}, {ʏ, œ} V* _}
+  {ʏ, œ} => {ɪ, ε} / {_ V* {ɪ, ε}, {ɪ, ε} V* _}
+
+
+
+romanizer-italic:
+  [+rootconso] => [-rootconso]
+  Then: [+classconso] => [-classconso]
+  Then: [+stress] => [-stress]
+  Then: {ε, ɪ, ɔ, ʊ, ʏ, œ} => {ẹ, ị, ọ, ụ, ỵ, ø̣}
+  Then: @C&[+gem]$1 * => [-gem] $1
+  Then: [+gem] => [-gem]
+  Then: . => *
+
+thisneedstohappenhereoops:
+  {k, x} => {kʷ, xʷ} / _ {ɑ, y, u, o, ø, ɔ, ʊ, ʏ, œ}
+
+greatvowelshift:
+  {a, ɑ, i, y, u, e, o, ø, ə, ε, ɪ, ɔ, ʊ, ʏ, œ} => {a, a, e, i, u, i, u, o, a, e, e, o, o, u, o}
+
+lengthisback:
+  @V&[-long] @C&[+gem] => [+long] [-gem] / _ @V
+  Then:
+  @C&[+gem] @V&[-long] => [-gem] [+long] / @V _
+  Then:
+  @V&[-long] @C&[+gem] => [+long] [-gem]
+  Then:
+  @C&[+gem] => [-gem]
+
+doubles:
+  off
+redoubles:
+  @C&[+gem]$1 * => [-gem] $1
+  Then: [+gem] => [-gem]
+
+
+
+# all consonant shifts put here temporarily. TBD when they actually happen.
+
+# TODO: when two consonants merge, any time they were adjacent, a geminate is produced
+# u should probably think of different outcomes for certain sounds in those environments
+# DONE: wait, this is like the perfect opportunity to push some of those nice clusters u want more of
+# make these « different outcomes » be the sounds u rly like when they cluster
+
+# just be careful not to forget :
+# with these having different outcomes in clusters,
+# for root consos, u have to analogise that different outcome to all forms of the word, not just the forms where the cluster happens
+
+
+misc:
+  {b, w} => {p, p} // {{b, w, p} _, _ {b, w, p}}
+  ŋ => n // {{ŋ, n} _, _ {ŋ, n}}
+  j => ʃ // {{ʃ, j} _, _ {ʃ, j}}
+  Then: # aforementioned different outcomes
+  {b, p} {{b, w}, p} => p {v, f}
+  w {{b, p}, w} => kʷ {p, v}
+  {n, ŋ} ŋ => n k
+  ŋ n => n k
+  n n => k n
+  j ʃ => k ʃ
+  {ʃ j, j j} => ʃ k
+
+theheningandqening:
+  {x, xʷ, χ} => {h, hʷ, h} // {{x, xʷ, χ} _, _ {x, xʷ, χ}}
+  q => k // {{q, k} _, _ {q, k}}
+  Then: # aforementioned different outcomes
+  {x, xʷ, χ} => {ʃ, ɸ, k} / {{x, xʷ, χ} _, _ {x, xʷ, χ}}
+  q k => n k
+  k q => k n
+  q q => n k
+
+f-stuff-aintthatthenameofthatcanceledvalvegame:
+  pʰ => f // {{f, pʰ} _, _ {f, pʰ}}
+  ɸ => v // {{ɸ, v} _, _ {ɸ, v}}
+  Then: # aforementioned different outcomes
+  pʰ pʰ => k p # pʰ pʰ => ʔ pʰ => k p
+  f pʰ => h p
+  pʰ f => p v
+  f f => h v
+  
+ooh-thismightbefunny:
+  tʰ => c // {{tʰ, c} _, _ {tʰ, c}}
+  cʰ => s // {{cʰ, s} _, _ {cʰ, s}}
+  Then: # aforementioned different outcomes
+  {tʰ, c} {tʰ, c} => c t
+  {cʰ, s} cʰ => s c
+  cʰ s => c s
+  s s => s c
+  
+theseonesdontfricatelol:
+  kʰ => k // {{kʰ, k} _, _ {kʰ, k}}
+  čʰ => č // {{čʰ, č} _, _ {čʰ, č}}
+  Then: # aforementioned different outcomes
+  kʰ {kʰ, k} => č k
+  k k => n k
+  k kʰ => n k
+
+thingy:
+  ʃ => č // {{ʃ, č} _, _ {ʃ, č}}
+  #ʒ => c // {{ʒ, c} _, _} # i don't think ʒ exists in my sound changes anymore
+  Then: # aforementioned different outcomes
+  č {č, ʃ} => k č
+  ʃ ʃ => k c # ʃ ʃ => ʔ ʃ => k c
+  ʃ č => c č
+
+nuhuhnotallowed cleanup:
+  [+labialised] => [-labialised] / _ {@C, u}
+
+solidifyinroots:
+  {k, h}&[+rootconso] => {kʷ, hʷ} / {@V, $} _ @V
+  {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // @V _ @V
+
+# be weary of possible implications from this being ltr or rtl
+funny rtl:
+  @V&[+long] (@C?)$1 @V&[-long] (@C?)$2 @V&[-long] => [-long] $1 [+long] $2 [-long]
+
+# more 'just aesthetics' stuff
+# tbf with the object agreement suffixes this could fuck stuff up in a similar way to english trisyllabic laxing
+funnytwo:
+  [+long] @C$1 [-long] @C$2 => [-long] $1 [+long] $2 / $ _ @C+ @V @C+ @V
+# plaintext description of this change :
+# $V̄CVCC<syl><syl> → VCV̄CC ...
+
+funnythree:
+  @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $}
+# plaintext description of this change :
+# <short, open syl> <long, open syl> <short, closed syl> → <long, open> <short open> ...
+
+weightidea-setup:
+  @V&[-long] => [heavy] / _ @C {@C, $}
+  @V&[+long] => [superheavy] / _ @C {@C, $}
+weightidea @V:
+  [+long *weight] [heavy]         [+long *weight] => [-long] [+long] [+long]  / _ [-long]
+  [+long *weight] [+long *weight] [heavy]         => [+long] [-long] [+long]  / _ {[-long !heavy], $}
+  [heavy]         [+long *weight] [heavy]         => [+long] [-long] [heavy]  / [-long !heavy] _
+  [+long *weight] [heavy]         [heavy]         => [-long] [+long] [heavy]  # / ???
+  [heavy]         [+long *weight] [heavy]         => [+long] [-long] [heavy]  / _ $ # might be other environments too
+weightidea-setdown:
+  [heavy] => [*weight]  
+  [superheavy] => [*weight]
+
+
+Syllables:
+  clear
+
+finalp:
+  [+rootconso] => [-rootconso]
+  Then: [+classconso] => [-classconso]
+
+# for in-ortho outputting
+ortho:
+  kʷ => qu
+  hʷ => hu
+  č => ch
+  c => tz
+
+# for outputting words for frequency analysis only
+# doubles:
+#   off
+# freq:
+#   kʷ => q
+#   hʷ => w
+#   @C&[+gem]$1 * => $1 $1
+#   Then: [+gem] => [-gem] 
