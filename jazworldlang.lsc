@@ -136,12 +136,13 @@ setdown:
   [+heavy] => [-heavy]
 
 # low key don't like the phonaesthetics of the outcome of this sound change
-# epenthetichmaybequestionmark:
-#  * => h / @V _ @V
-#  * => j / @V _ e
-#  * => j / @V _ i
-#  * => w / @V _ o
-#  * => w / @V _ u
+# update : it might be needed for regularisation
+epenthetichmaybequestionmark:
+ * => h / @V _ a
+ * => j / @V _ e
+ * => j / @V _ i
+ * => w / @V _ o
+ * => w / @V _ u
 
 
 # harmony time !!
@@ -279,6 +280,7 @@ weightidea @V:
   [+long]  [+long]  [+heavy] => [+long] [-long] [+long]  / _ {[-long -heavy], $}
   [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / [-long -heavy] _
   [+long]  [+heavy] [+heavy] => [-long] [+long] [+heavy] # / ???
+  [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / _ $ # might be other environments too
 weightidea-setdown:
   [+heavy] => [-heavy]  
 
