@@ -35,7 +35,7 @@ Syllables:
 #  @C => * / @C @V _ {$, .}
 
 doubles cleanup:
-  @C$1&[-rootconso] $1 => [+gem] *
+  @C$1 $1 => [+gem] *
 
 stressfuckcleanup:
   @C* [-stress] @C* => [-stress] [-stress] [-stress] / . _ .
@@ -69,10 +69,6 @@ whentheglottalfricativesayssorrycallthathapology:
   Then: @V @C&[-rootconso]$1 => [+long] * / $1&[-rootconso] @V? @C? _
   #Then: # needed for noun-adj plurals to work
   #@C&[+rootconso]$1 @V$2 $1 @V => @C [+long] * * / _ @C 
-
-# romanizer-allformssameshaperoot:
-#   [+classconso] => [-classconso]
-#   [+rootconso] => [-rootconso]
 
 # oh you can also do any sound changes to do with changing how common different sounds are here
 # bc all forms of a word will have the root in the exact same shape at this point,
@@ -134,13 +130,6 @@ hebrewstyleconditionalconsos:
   r => l // @V _ @V
 #  {k, x} => {kʷ, xʷ} / _ {u, o}
 
-gemepen:
-  @V$1 @C * @C&[+gem] => @V @C $1 @C
-
-# romanizer-beforestressreset:
-#   [+classconso] => [-classconso]
-#   [+rootconso] => [-rootconso]
-
 stressreset:
   [+stress] => [-stress]
 
@@ -166,17 +155,6 @@ justthrowingstuffoutthere:
 
 epentheticemaybequestionmark:
   * => e / @C _ @C $
-
-fuckshitupandhavetoredoeverything: # the name of this sound change ended up being, fortunately, very inaccurate !
-  {a, e, i, o, u}$1 => {o, i, e, u, o} / $1 @C+ _ // {$1 @C+ $1 @C+ _, _ [+classconso]}
-# hey wait, i just realized that this is just "toomanysamevowelfix"
-# i sort of just, independently had the same idea for a sound change twice
-# and didn't realise it
-# i'm keeping both lol
-
-# romanizer-beforeharmony:
-#   [+classconso] => [-classconso]
-#   [+rootconso] => [-rootconso]
 
 # harmony time !!
 
