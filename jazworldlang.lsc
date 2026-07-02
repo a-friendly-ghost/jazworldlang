@@ -79,21 +79,7 @@ transfucknologisation:
   @V [+gem] => [+long] [-gem]
 
 asplengthstuff:
-  @V [+aspirated] => [+long] [-aspirated]
-
-# ref: A
-okayfuckthisisgonnabedifficulttofigureout:
-  
-
-epentheticemaybequestionmark:
-  * => e / @C _ @C $
-
-metamoreaintthatthewordforyourpartnerspartner:
-  @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
-
-epentheticcopyvowelquestionmark:
-  * * => $1 ★ / $ _ @C @C @V$1
-  Then: @V ★ => [-long] *
+  @V [+aspirated] => [+long] [-aspirated] / _ {@C, $}
 
 stressreset:
   [+stress] => [-stress]
@@ -111,6 +97,23 @@ longvowelsorcodaspullstressback @V:
   Else: [-stress +heavy] [+stress] => [+stress] [-stress]
 setdown:
   [+heavy] => [-heavy]
+
+# ref: A
+okayfuckthisisgonnabedifficulttofigureout:
+  @V => [+long] / _ [+rootconso] {@C, $}
+
+justanaestheticthing:
+  @V&[+long] [+rootconso] (@C?)$1 @V&[-long] => [-long] [+rootconso] $1 [+long] / $ _
+
+epentheticemaybequestionmark:
+  * => e / @C _ @C $
+
+metamoreaintthatthewordforyourpartnerspartner:
+  @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
+
+epentheticcopyvowelquestionmark:
+  * * => $1 ★ / $ _ @C @C @V$1
+  Then: @V ★ => [-long] *
 
 gonnaneedtheseforlater:
   @tense&[-long] => @lax // _ @C {@C, $}
@@ -136,9 +139,9 @@ vowellossagain ltr:
 
 nomorelengthgetouttahere:
   [+long] @C => [-long] [+gem] / _ @V
-  Else:
+  Then:
   @C [+long] => [+gem] [-long] / @V _
-  Else:
+  Then:
   [+long] @C => [-long] [+gem]
 
 umlaut @V:
@@ -174,7 +177,11 @@ greatvowelshift:
   {a, ɑ, i, y, u, e, o, ø, ə, ε, ɪ, ɔ, ʊ, ʏ, œ} => {a, a, e, i, u, i, u, o, a, e, e, o, o, u, o}
 
 lengthisback:
-  @V [+gem] => [+long] [-gem]
+  @V&[-long] @C&[+gem] => [+long] [-gem] / _ @V
+  Then:
+  @C&[+gem] @V&[-long] => [-gem] [+long] / @V _
+  Then:
+  @V&[-long] @C&[+gem] => [+long] [-gem]
 
 
 
@@ -189,8 +196,9 @@ f-stuff-aintthatthenameofthatcanceledvalvegame:
 ooh-thismightbefunny:
   {tʰ, cʰ} => {c, s}
 
-thisonedoesntfricatelol:
+theseonesdontfricatelol:
   kʰ => k
+  čʰ => č
 
 thingy:
   ʃ => č
@@ -202,11 +210,12 @@ nuhuhnotallowed cleanup:
   [+labialised] => [-labialised] / _ {@C, u}
 
 solidifyinroots:
-  {k, h}&[+rootconso] => {kʷ, hʷ} / @V _ @V
+  {k, h}&[+rootconso] => {kʷ, hʷ} / {@V, $} _ @V
   {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // @V _ @V
 
-funny @V:
-  [+long] [-long] [-long] => [-long] [+long] [-long]
+# be weary of possible implications from this being ltr or rtl
+funny rtl:
+  @V&[+long] (@C?)$1 @V&[-long] (@C?)$2 @V&[-long] => [-long] $1 [+long] $2 [-long]
 
 
 Syllables:
