@@ -223,18 +223,47 @@ lengthisback:
   Then:
   @C&[+gem] => [-gem]
 
+doubles:
+  off
+redoubles:
+  @C&[+gem]$1 => [-gem] $1
+  Then: [+gem] => [-gem]
+
 
 
 # all consonant shifts put here temporarily. TBD when they actually happen.
 
 # TODO: when two consonants merge, any time they were adjacent, a geminate is produced
 # u should probably think of different outcomes for certain sounds in those environments
+# DONE: wait, this is like the perfect opportunity to push some of those nice clusters u want more of
+# make these « different outcomes » be the sounds u rly like when they cluster
+
+# just be careful not to forget :
+# with these having different outcomes in clusters,
+# for root consos, u have to analogise that different outcome to all forms of the word, not just the forms where the cluster happens
+
 
 misc:
-  {b, ŋ, w, j} => {p, n, p, ʃ}
-
+  {b, w} => {p, p} // {{b, w, p} _, _ {b, w, p}}
+  ŋ => n // {{ŋ, n} _, _ {ŋ, n}}
+  j => ʃ // {{ʃ, j} _, _ {ʃ, j}}
+  Then: # aforementioned different outcomes
+  {b, p} {{b, w}, p} => p {v, f}
+  w {{b, p}, w} => kʷ {p, v}
+  {n, ŋ} ŋ => n k
+  ŋ n => n k
+  j ʃ => k ʃ
+  {ʃ j, j j} => ʃ k
+  
 f-stuff-aintthatthenameofthatcanceledvalvegame:
-  {pʰ, ɸ} => {f, v}
+  pʰ => f // {{f, pʰ} _, _ {f, pʰ}}
+  ɸ => v // {{ɸ, v} _, _ {ɸ, v}}
+  Then: # aforementioned different outcomes
+  pʰ pʰ => p f # more like pʰpʰ => ppʰ way earlier
+  f pʰ => h p
+  f f => h v
+  
+  
 
 ooh-thismightbefunny:
   {tʰ, cʰ} => {c, s}
@@ -293,8 +322,6 @@ finalp:
   Then: [+classconso] => [-classconso]
 
 # for in-ortho outputting
-doubles:
-  off
 ortho:
   kʷ => qu
   hʷ => hu
