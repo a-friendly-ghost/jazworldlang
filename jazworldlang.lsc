@@ -6,6 +6,7 @@ Feature (syllable) +stress
 Feature +labialised
 
 Feature +rootconso
+Feature +classconso
 
 Diacritic ʰ [+aspirated]
 Diacritic ː (floating) [+gem]
@@ -15,6 +16,7 @@ Diacritic ² (floating) [+heavy]
 Diacritic ʷ [+labialised]
 
 Diacritic ́  (floating) [+rootconso]
+Diacritic ̂  (floating) [+classconso]
 
 Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ, v}
 Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
@@ -81,6 +83,28 @@ transfucknologisation:
 asplengthstuff:
   @V [+aspirated] => [+long] [-aspirated] / _ {@C, $}
 
+# ref: A
+okayfuckthisisgonnabedifficulttofigureout:
+  @V => [+long] / _ [+rootconso] {@C, $} // _ [+classconso]
+
+justanaestheticthing:
+  @V&[+long] [+rootconso] (@C?)$1 @V&[-long] => [-long] [+rootconso] $1 [+long] / $ _
+
+epentheticemaybequestionmark:
+  * => e / @C _ @C $
+
+metamoreaintthatthewordforyourpartnerspartner:
+  @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
+
+epentheticcopyvowelquestionmark:
+  * * => $1 ★ / $ _ @C @C @V$1
+  Then: @V ★ => [-long] *
+
+hebrewstyleconditionalconsos:
+  {p, t, l} => {f, d, r} / @V _ @V
+  r => l // @V _ @V
+  {k, x} => {kʷ, xʷ} / _ {u, o}
+
 stressreset:
   [+stress] => [-stress]
 
@@ -97,34 +121,6 @@ longvowelsorcodaspullstressback @V:
   Else: [-stress +heavy] [+stress] => [+stress] [-stress]
 setdown:
   [+heavy] => [-heavy]
-
-# ref: A
-okayfuckthisisgonnabedifficulttofigureout:
-  @V => [+long] / _ [+rootconso] {@C, $}
-
-justanaestheticthing:
-  @V&[+long] [+rootconso] (@C?)$1 @V&[-long] => [-long] [+rootconso] $1 [+long] / $ _
-
-epentheticemaybequestionmark:
-  * => e / @C _ @C $
-
-metamoreaintthatthewordforyourpartnerspartner:
-  @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
-
-epentheticcopyvowelquestionmark:
-  * * => $1 ★ / $ _ @C @C @V$1
-  Then: @V ★ => [-long] *
-
-gonnaneedtheseforlater:
-  @tense&[-long] => @lax // _ @C {@C, $}
-
-hebrewstyleconditionalconsos:
-  {p, t, l} => {f, d, r} / @V _ @V
-  r => l // @V _ @V
-  {k, x} => {kʷ, xʷ} / _ {u, o}
-
-vowellossagain ltr:
-  @V&[-long -stress] => * / @C _ @C // {{@C, $} @C _, _ @C {@C, $}}
 
 # low key don't like the phonaesthetics of the outcome of this sound change
 # epenthetichmaybequestionmark:
@@ -143,6 +139,12 @@ nomorelengthgetouttahere:
   @C [+long] => [+gem] [-long] / @V _
   Then:
   [+long] @C => [-long] [+gem]
+
+gonnaneedtheseforlater:
+  @tense => @lax // _ @C {@C, $}
+
+vowellossagain ltr:
+  @V&[-long -stress] => * / @C&[-gem] _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
 
 umlaut @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / _ {i, ɪ}
@@ -217,9 +219,21 @@ solidifyinroots:
 funny rtl:
   @V&[+long] (@C?)$1 @V&[-long] (@C?)$2 @V&[-long] => [-long] $1 [+long] $2 [-long]
 
+# more 'just aesthetics' stuff
+# tbf with the object agreement suffixes this could fuck stuff up in a similar way to english trisyllabic laxing
+funnytwo:
+  [+long] @C$1 [-long] @C$2 => [-long] $1 [+long] $2 / $ _ @C+ @V @C+ @V&[-long]
+# plaintext description of this change :
+# $V̄CVCC<syl><longsyl> → VCV̄CC ...
+
+funnythree:
+  @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $}
+# plaintext description of this change :
+# <short, open syl> <long, open syl> <short, closed syl> → <long, open> <short open> ...
 
 Syllables:
   clear
 
 finalp:
   [+rootconso] => [-rootconso]
+  Then: [+classconso] => [-classconso]
