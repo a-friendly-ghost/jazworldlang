@@ -19,7 +19,7 @@ Diacritic ́  (floating) [+rootconso]
 Diacritic ̂  (floating) [+classconso]
 
 Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ, v, ʒ}
-Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ, æ, ꜵ}
+Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ, æ}
 
 Class tense {a, ɑ, e, i, o, u, y, ø}
 Class lax   {ə, ə, ε, ɪ, ɔ, ʊ, ʏ, œ}
@@ -199,13 +199,12 @@ forwardsuperumlaut @V:
   {u, ʊ, o, ɔ, a} => {y, ʏ, ø, œ, æ} / {i, ɪ}&[+stress] @V* _
 
 twoandahalfheightharmonies @V:
-  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}&[+stress], {a, ɑ, e, o}&[+stress] @V* _} # ε here is æ
-  a => æ / {_ @V* {ε, ɔ, æ, ꜵ}&[+stress], {ε, ɔ, æ, ꜵ}&[+stress] @V* _}
-  ɑ => ꜵ / {_ @V* {ε, ɔ, æ, ꜵ}&[+stress], {ε, ɔ, æ, ꜵ}&[+stress] @V* _}
+  {ε, ɔ} => {a, ɑ} / {_ @V* a&[+stress], a&[+stress] @V* _} # ε here is æ
+  a => æ / {_ @V* {ε, ɔ, æ}&[+stress], {ε, ɔ, æ}&[+stress] @V* _}
 
-  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}&[+stress], {i, y, u, ε, æ, ꜵ}&[+stress] @V* _}
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
-
+  
 tensenessharmonytime @V:
   @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
   @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
@@ -215,11 +214,10 @@ backnessharmonytime @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / {_ @V* {y, ʏ, ø, œ}&[+stress], {y, ʏ, ø, œ}&[+stress] @V* _}
 
 twoandahalfheightharmoniesfull @V rtl propagate:
-  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}, {a, ɑ, e, o} @V* _} # ε here is æ
-  a => æ / {_ @V* {ε, ɔ, æ, ꜵ}, {ε, ɔ, æ, ꜵ} @V* _}
-  ɑ => ꜵ / {_ @V* {ε, ɔ, æ, ꜵ}, {ε, ɔ, æ, ꜵ} @V* _}
+  {ε, ɔ} => {a, ɑ} / {_ @V* a, a @V* _}
+  a => æ / {_ @V* {ε, ɔ, æ}, {ε, ɔ, æ} @V* _}
 
-  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}, {i, y, u, ε, æ, ꜵ} @V* _}
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}, {i, y, u} @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
   
 tensenessharmonytimefull @V rtl propagate:
@@ -238,7 +236,6 @@ roundingharmonytimefull @V rtl propagate:
 
 bwomp:
   æ => ε
-  ꜵ => ɔ
 
 romanizer-italic:
   [+rootconso] => [-rootconso]
