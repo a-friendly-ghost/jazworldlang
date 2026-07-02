@@ -45,18 +45,7 @@ stress:
 
 # perform dissimilation of root consonants here
 
-# oh you can also do any sound changes to do with changing how common different sounds are here
-# bc all forms of a word will have the root in the exact same shape at this point,
-# u can do anything conditional between consonants and vowels that you need to here
 
-more-s:
-  {x} => ʃ / _ {i, e}
-
-idkifthisisagoodidea:
-  {p, pʰ} => {t, tʰ} / { {b, w, ɸ} @C* @V* @C* _, _ @C* @V* @C* {b, w, ɸ}}
-
-more-ch:
-  {t, tʰ} => {č, čʰ} / _ {i, e}
 
 
 
@@ -76,6 +65,19 @@ meta:
 
 whentheglottalfricativesayssorrycallthathapology:
   @V @C$1 => [+long] * / $1 @V? @C? _ // _ $
+
+# oh you can also do any sound changes to do with changing how common different sounds are here
+# bc all forms of a word will have the root in the exact same shape at this point,
+# u can do anything conditional between consonants and vowels that you need to here
+
+more-s:
+  {x} => ʃ / _ {i, e}
+
+idkifthisisagoodidea:
+  {p, pʰ} => {t, tʰ} / { {b, w, ɸ} @C* @V* @C* _, _ @C* @V* @C* {b, w, ɸ}}
+
+more-ch:
+  {t, tʰ} => {č, čʰ} / _ {i, e}
 
 transfucknologisation:
   @V [+gem] => [+long] [-gem]
@@ -144,7 +146,7 @@ gonnaneedtheseforlater:
   @tense => @lax // _ @C {@C, $}
 
 vowellossagain ltr:
-  @V&[-long -stress] => * / @C&[-gem] _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
+  @V&[-long -stress] => * / @C _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
 
 umlaut @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / _ {i, ɪ}
@@ -170,7 +172,8 @@ tensenessharmonytimefull @V rtl:
   @tense => @lax   / {_ @V* @lax,   @lax   @V* _}
   
 romanizer-italic:
-  unchanged
+  [+rootconso] => [-rootconso]
+  Then: [+classconso] => [-classconso]
 
 thisneedstohappenhereoops:
   {k, x} => {kʷ, xʷ} / _ {ɑ, y, u, o, ø, ɔ, ʊ, ʏ, œ}
@@ -222,9 +225,9 @@ funny rtl:
 # more 'just aesthetics' stuff
 # tbf with the object agreement suffixes this could fuck stuff up in a similar way to english trisyllabic laxing
 funnytwo:
-  [+long] @C$1 [-long] @C$2 => [-long] $1 [+long] $2 / $ _ @C+ @V @C+ @V&[-long]
+  [+long] @C$1 [-long] @C$2 => [-long] $1 [+long] $2 / $ _ @C+ @V @C+ @V
 # plaintext description of this change :
-# $V̄CVCC<syl><longsyl> → VCV̄CC ...
+# $V̄CVCC<syl><syl> → VCV̄CC ...
 
 funnythree:
   @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $}
