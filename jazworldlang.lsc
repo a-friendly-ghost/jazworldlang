@@ -204,18 +204,8 @@ umlaut @V:
 forwardsuperumlaut @V:
   {u, ʊ, o, ɔ, a} => {y, ʏ, ø, œ, æ} / {i, ɪ}&[+stress] @V* _
 
-tensenessharmonytime @V:
-  @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
-  #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ}&[+stress], {a, ɑ}&[+stress] @V* _}
-  @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
-  #{i, y, u} => {ɪ, ʏ, ʊ}   / {_ @V* @lax&[+stress]&!{ε, ɔ},   @lax&[+stress]&!{ε, ɔ}   @V* _}
-
-backnessharmonytime @V:
-  {y, ʏ, ø, œ} => {u, ʊ, o, ɔ} / {_ @V* {u, ʊ, o, ɔ}&[+stress], {u, ʊ, o, ɔ}&[+stress] @V* _}
-  {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / {_ @V* {y, ʏ, ø, œ}&[+stress], {y, ʏ, ø, œ}&[+stress] @V* _}
-
 twoandahalfheightharmonies @V:
-  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}&[+stress], {a, ɑ, e, o}&[+stress] @V* _} # ε here is æ
+  #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ, e, o}&[+stress], {a, ɑ, e, o}&[+stress] @V* _} # ε here is æ
   a => æ / {_ @V* {æ, ꜵ}&[+stress], {æ, ꜵ}&[+stress] @V* _}
   ɑ => ꜵ / {_ @V* {æ, ꜵ}&[+stress], {æ, ꜵ}&[+stress] @V* _}
 
@@ -226,6 +216,27 @@ twoandahalfheightharmonies @V:
   {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}&[+stress], {i, y, u, ε, æ, ꜵ}&[+stress] @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
 
+tensenessharmonytime @V:
+  @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
+  #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ}&[+stress], {a, ɑ}&[+stress] @V* _}
+  @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
+  #{i, y, u} => {ɪ, ʏ, ʊ}   / {_ @V* @lax&[+stress]&!{ε, ɔ},   @lax&[+stress]&!{ε, ɔ}   @V* _}
+
+backnessharmonytime @V:
+  {y, ʏ, ø, œ} => {u, ʊ, o, ɔ} / {_ @V* {u, ʊ, o, ɔ}&[+stress], {u, ʊ, o, ɔ}&[+stress] @V* _}
+  {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / {_ @V* {y, ʏ, ø, œ}&[+stress], {y, ʏ, ø, œ}&[+stress] @V* _}
+
+twoandahalfheightharmoniesfull @V rtl propagate:
+  #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ, e, o}, {a, ɑ, e, o} @V* _} # ε here is æ
+  a => æ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
+  ɑ => ꜵ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
+
+  a => æ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+  ɑ => ꜵ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}, {i, y, u, ε, æ, ꜵ} @V* _}
+  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
+  
 tensenessharmonytimefull @V rtl propagate:
   @lax   => @tense / {_ @V* @tense, @tense @V* _}
   #{ε, ɔ} => {e, o} / {_ @V* {a, ɑ}, {a, ɑ} @V* _}
@@ -242,17 +253,6 @@ roundingharmonytimefull @V rtl propagate:
   {ɪ, ε} => {ʏ, œ} / {_ V* {ʏ, œ}, {ʏ, œ} V* _}
   {ʏ, œ} => {ɪ, ε} / {_ V* {ɪ, ε}, {ɪ, ε} V* _}
 
-twoandahalfheightharmoniesfull @V rtl propagate:
-  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}, {a, ɑ, e, o} @V* _} # ε here is æ
-  a => æ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
-  ɑ => ꜵ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
-
-  a => æ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
-  ɑ => ꜵ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
-
-  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}, {i, y, u, ε, æ, ꜵ} @V* _}
-  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
-  
 bwomp:
   æ => ε
   ꜵ => ɔ
