@@ -207,10 +207,8 @@ twoandahalfheightharmonies @V:
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
 
 tensenessharmonytime @V:
-  @lax&!{ε, ɔ}   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
-  {ε, ɔ} => {e, o} / {_ @V* {a, ɑ}&[+stress], {a, ɑ}&[+stress] @V* _}
-  @tense&!{i, y, u} => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
-  {i, y, u} => {ɪ, ʏ, ʊ}   / {_ @V* @lax&[+stress]&!{ε, ɔ},   @lax&[+stress]&!{ε, ɔ}   @V* _}
+  @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
+  @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
 
 backnessharmonytime @V:
   {y, ʏ, ø, œ} => {u, ʊ, o, ɔ} / {_ @V* {u, ʊ, o, ɔ}&[+stress], {u, ʊ, o, ɔ}&[+stress] @V* _}
@@ -225,10 +223,8 @@ twoandahalfheightharmoniesfull @V rtl propagate:
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
   
 tensenessharmonytimefull @V rtl propagate:
-  @lax&!{ε, ɔ}   => @tense / {_ @V* @tense, @tense @V* _}
-  {ε, ɔ} => {e, o} / {_ @V* {a, ɑ}, {a, ɑ} @V* _}
-  @tense&!{i, y, u} => @lax   / {_ @V* @lax,   @lax   @V* _}
-  {i, y, u} => {ɪ, ʏ, ʊ}   / {_ @V* @lax&!{ε, ɔ},   @lax&!{ε, ɔ}   @V* _}
+  @lax   => @tense / {_ @V* @tense, @tense @V* _}
+  @tense => @lax   / {_ @V* @lax,   @lax   @V* _}
 
 # prev applies to tense and lax for variety, but actual backness harmony applies only to tenses
 backnessharmonytimefull @V rtl propagate:
