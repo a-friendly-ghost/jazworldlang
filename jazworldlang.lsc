@@ -43,6 +43,10 @@ stress:
 
 # perform dissimilation of root consonants here
 
+# oh you can also do any sound changes to do with changing how common different sounds are here
+# bc all forms of a word will have the root in the exact same shape at this point,
+# u can do anything conditional between consonants and vowels that you need to here
+
 
 # this might break everything. adding it here for aesthetic reasons, but do not hesitate to remove if it causes problems later
 toomanysamevowelfix @V:
@@ -98,8 +102,8 @@ vowellossagain ltr:
   @V&[-long -stress] => * / @C _ @C // {{@C, $} @C _, _ @C {@C, $}}
 
 # low key don't like the phonaesthetics of the outcome of this sound change
-epenthetichmaybequestionmark:
-  * => h / @V _ @V
+# epenthetichmaybequestionmark:
+#  * => h / @V _ @V
 #  * => j / @V _ e
 #  * => j / @V _ i
 #  * => w / @V _ o
@@ -156,6 +160,7 @@ lengthisback:
 
 misc:
   {b, ŋ, w, j} => {p, n, ɸ, ʃ}
+# w → ɸ or w → b → p ?
 
 f-stuff-aintthatthenameofthatcanceledvalvegame:
   {pʰ, ɸ} => f
