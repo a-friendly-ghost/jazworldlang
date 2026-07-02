@@ -176,12 +176,13 @@ hebrewstyleconditionalconsos:
   {p, t, l} => {f, d, r} / @V _ @V
 
 solidifyinroots:
+  {k, h}&[+rootconso] => {kʷ, hʷ} / @V _ @V
   {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // @V _ @V
 
 
 
-funny @V:
-  [+long] [-long] [-long] => [-long] [+long] [-long]
+#funny @V:
+#  [+long] [-long] [-long] => [-long] [+long] [-long]
 
 
 Syllables:
