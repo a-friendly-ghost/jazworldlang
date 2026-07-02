@@ -105,7 +105,7 @@ epentheticcopyvowelquestionmark:
 hebrewstyleconditionalconsos:
   {p, t, l} => {f, d, r} / @V _ @V
   r => l // @V _ @V
-  {k, x} => {kʷ, xʷ} / _ {u, o}
+#  {k, x} => {kʷ, xʷ} / _ {u, o}
 
 stressreset:
   [+stress] => [-stress]
