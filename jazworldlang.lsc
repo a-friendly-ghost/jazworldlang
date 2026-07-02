@@ -193,19 +193,15 @@ roundingharmonytimefull @V rtl:
   {ʏ, œ} => {ɪ, ε} / {_ V* {ɪ, ε}, {ɪ, ε} V* _}
 
 
-# TEMP
-Syllables:
-  clear
-doubles:
-  off
-#romanizer-italic:
-italic:
+
+romanizer-italic:
   [+rootconso] => [-rootconso]
   Then: [+classconso] => [-classconso]
   Then: [+stress] => [-stress]
   Then: {ε, ɪ, ɔ, ʊ, ʏ, œ} => {ẹ, ị, ọ, ụ, ỵ, ø̣}
   Then: @C&[+gem]$1 * => [-gem] $1
   Then: [+gem] => [-gem]
+  Then: . => *
 
 thisneedstohappenhereoops:
   {k, x} => {kʷ, xʷ} / _ {ɑ, y, u, o, ø, ɔ, ʊ, ʏ, œ}
@@ -265,6 +261,20 @@ funnythree:
   @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $}
 # plaintext description of this change :
 # <short, open syl> <long, open syl> <short, closed syl> → <long, open> <short open> ...
+
+# weightidea:
+  # okay so the idea behind this is giving syllables "weight" where
+  # open short is light, open long or closed short is heavy, 
+  # but closed long isn't like superheavy or smth, it's just neutral. like, 
+  # unclassified, no weight
+  # now, we want (for aesthetic purposes) short and heavy syllables to alternate !
+  # (i think a bunch of short syllables in a row is fine though tbh)
+  # (honestly a bunch of long syllables in a row is fine too. i just dislike when
+  #  there's just a few, but they aren't alternating)
+  # but we only want to move long vowels at most one syllable in either direction
+
+  
+
 
 Syllables:
   clear
