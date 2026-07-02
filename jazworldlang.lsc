@@ -118,7 +118,6 @@ asplengthstuff:
 # ref: A
 okayfuckthisisgonnabedifficulttofigureout:
   @V => [+long] / _ [+rootconso] {@C, $} // _ [+classconso]
-  @V => [+long] / _ [+aspirated -rootconso] {@C, $}
 
 justanaestheticthing:
   @V&[+long] [+rootconso] (@C?)$1 @V&[-long] => [-long] [+rootconso] $1 [+long] / $ _ // _ @C* [+long] @C* [+long]
