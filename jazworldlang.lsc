@@ -159,8 +159,8 @@ lengthisback:
 # all consonant shifts put here temporarily. TBD when they actually happen.
 
 misc:
-  {b, ŋ, w, j} => {p, n, ɸ, ʃ}
-# w → ɸ or w → b → p ?
+  {b, ŋ, w, j} => {v, n, v, ʃ}
+# might have w → b and then b → v but it doesn't matter much
 
 f-stuff-aintthatthenameofthatcanceledvalvegame:
   {pʰ, ɸ} => f
