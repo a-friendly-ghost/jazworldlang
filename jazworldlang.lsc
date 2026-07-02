@@ -232,10 +232,6 @@ lengthisback:
   Then:
   @C&[+gem] @V&[-long] => [-gem] [+long] # C: V
   Then:
-  @V&[-long] @C&[+gem] => [+long] [-gem] # V C:
-  Then:
-  @V&[-long] @C @C&[+gem] => [+long] [-gem] [-gem] # V C C:
-  Then:
   @C&[+gem] => [-gem]
 
 doubles:
