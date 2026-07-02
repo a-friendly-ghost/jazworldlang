@@ -159,7 +159,6 @@ setdown:
   [+heavy] => [-heavy]
 
 vowellossagain ltr:
-  @V&[-long -stress]$1 @C&[-gem] @V&[-long -stress] => * @C $1 / @C _ // {{@C, $} @C _, _ [+rootconso]}
   @V&[-long -stress] => * / @C _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
 
 justthrowingstuffoutthere:
@@ -169,7 +168,7 @@ epentheticemaybequestionmark:
   * => e / @C _ @C $
 
 fuckshitupandhavetoredoeverything: # the name of this sound change ended up being, fortunately, very inaccurate !
-  {a, e, i, o, u}$1 => {o, i, e, u, o} / $1 @C+ _ // {$1 @C+ $1 @C+ _, _ [+classconso], [+rootconso] _ [+rootconso]}
+  {a, e, i, o, u}$1 => {o, i, e, u, o} / $1 @C+ _ // {$1 @C+ $1 @C+ _, _ [+classconso]}
 # hey wait, i just realized that this is just "toomanysamevowelfix"
 # i sort of just, independently had the same idea for a sound change twice
 # and didn't realise it
