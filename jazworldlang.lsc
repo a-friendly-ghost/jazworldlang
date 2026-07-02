@@ -226,6 +226,9 @@ lengthisback:
 
 # all consonant shifts put here temporarily. TBD when they actually happen.
 
+# TODO: when two consonants merge, any time they were adjacent, a geminate is produced
+# u should probably think of different outcomes for certain sounds in those environments
+
 misc:
   {b, ŋ, w, j} => {p, n, p, ʃ}
 
@@ -287,11 +290,20 @@ finalp:
   [+rootconso] => [-rootconso]
   Then: [+classconso] => [-classconso]
 
-# for outputting words for frequency analysis only
+# for in-ortho outputting
 doubles:
   off
-freq:
-  kʷ => q
-  hʷ => w
-  @C&[+gem]$1 * => $1 $1
-  Then: [+gem] => [-gem] 
+ortho:
+  kʷ => qu
+  hʷ => hu
+  č => ch
+  c => ts
+
+# for outputting words for frequency analysis only
+# doubles:
+#   off
+# freq:
+#   kʷ => q
+#   hʷ => w
+#   @C&[+gem]$1 * => $1 $1
+#   Then: [+gem] => [-gem] 
