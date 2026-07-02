@@ -47,6 +47,16 @@ stress:
 # bc all forms of a word will have the root in the exact same shape at this point,
 # u can do anything conditional between consonants and vowels that you need to here
 
+more-s:
+  {x} => ʃ / _ {i, e}
+
+idkifthisisagoodidea:
+  {p, pʰ} => {t, tʰ} / { {b, w, ɸ} @C* @V* @C* _, _ @C* @V* @C* {b, w, ɸ}}
+
+more-ch:
+  {t, tʰ} => {č, čʰ} / _ {i, e}
+
+
 
 # this might break everything. adding it here for aesthetic reasons, but do not hesitate to remove if it causes problems later
 toomanysamevowelfix @V:
@@ -67,6 +77,13 @@ whentheglottalfricativesayssorrycallthathapology:
 
 transfucknologisation:
   @V [+gem] => [+long] [-gem]
+
+asplengthstuff:
+  @V [+aspirated] => [+long] [-aspirated]
+
+# ref: A
+okayfuckthisisgonnabedifficulttofigureout:
+  
 
 epentheticemaybequestionmark:
   * => e / @C _ @C $
@@ -97,6 +114,11 @@ setdown:
 
 gonnaneedtheseforlater:
   @tense&[-long] => @lax // _ @C {@C, $}
+
+hebrewstyleconditionalconsos:
+  {p, t, l} => {f, d, r} / @V _ @V
+  r => l // @V _ @V
+  {k, x} => {kʷ, xʷ} / _ {u, o}
 
 vowellossagain ltr:
   @V&[-long -stress] => * / @C _ @C // {{@C, $} @C _, _ @C {@C, $}}
@@ -162,10 +184,13 @@ misc:
   {b, ŋ, w, j} => {p, n, v, ʃ}
 
 f-stuff-aintthatthenameofthatcanceledvalvegame:
-  {pʰ, ɸ} => f
+  {pʰ, ɸ} => {f, v}
 
 ooh-thismightbefunny:
   {tʰ, cʰ} => {c, s}
+
+thisonedoesntfricatelol:
+  kʰ => k
 
 thingy:
   ʃ => č
@@ -173,20 +198,15 @@ thingy:
 theheningandqening:
   {x, xʷ, χ, q} => {h, hʷ, h, k}
 
-nuhuhnotallowed:
-  [+labialised] => [-labialised] / _ @C
-
-hebrewstyleconditionalconsos:
-  {p, t, l} => {f, d, r} / @V _ @V
+nuhuhnotallowed cleanup:
+  [+labialised] => [-labialised] / _ {@C, u}
 
 solidifyinroots:
   {k, h}&[+rootconso] => {kʷ, hʷ} / @V _ @V
   {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // @V _ @V
 
-
-
-#funny @V:
-#  [+long] [-long] [-long] => [-long] [+long] [-long]
+funny @V:
+  [+long] [-long] [-long] => [-long] [+long] [-long]
 
 
 Syllables:
