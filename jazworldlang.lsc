@@ -19,7 +19,7 @@ Diacritic ́  (floating) [+rootconso]
 Diacritic ̂  (floating) [+classconso]
 
 Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ, v, ʒ}
-Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ, æ}
+Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
 
 Class tense {a, ɑ, e, i, o, u, y, ø}
 Class lax   {ə, ə, ε, ɪ, ɔ, ʊ, ʏ, œ}
@@ -196,12 +196,11 @@ umlaut @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / _ {i, ɪ}
 
 forwardsuperumlaut @V:
-  {u, ʊ, o, ɔ, a} => {y, ʏ, ø, œ, æ} / {i, ɪ}&[+stress] @V* _
+  {u, ʊ, o, ɔ, a} => {y, ʏ, ø, œ, ε} / {i, ɪ}&[+stress] @V* _
 
 twoandahalfheightharmonies @V:
-  {ε, ɔ} => {a, ɑ} / {_ @V* a&[+stress], a&[+stress] @V* _} # ε here is æ
-  a => æ / {_ @V* {ε, ɔ, æ}&[+stress], {ε, ɔ, æ}&[+stress] @V* _}
-
+  {ε, ɔ} => {a, ɑ} / {_ @V* a&[+stress], a&[+stress] @V* _}
+  a => ε / {_ @V* {ε, ɔ}&[+stress], {ε, ɔ}&[+stress] @V* _}
   {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
   
@@ -215,8 +214,7 @@ backnessharmonytime @V:
 
 twoandahalfheightharmoniesfull @V rtl propagate:
   {ε, ɔ} => {a, ɑ} / {_ @V* a, a @V* _}
-  a => æ / {_ @V* {ε, ɔ, æ}, {ε, ɔ, æ} @V* _}
-
+  a => ε / {_ @V* {ε, ɔ}, {ε, ɔ} @V* _}
   {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}, {i, y, u} @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
   
@@ -234,8 +232,7 @@ roundingharmonytimefull @V rtl propagate:
   {ɪ, ε} => {ʏ, œ} / {_ V* {ʏ, œ}, {ʏ, œ} V* _}
   {ʏ, œ} => {ɪ, ε} / {_ V* {ɪ, ε}, {ɪ, ε} V* _}
 
-bwomp:
-  æ => ε
+
 
 romanizer-italic:
   [+rootconso] => [-rootconso]
