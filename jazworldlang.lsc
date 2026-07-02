@@ -219,6 +219,8 @@ lengthisback:
   @C&[+gem] @V&[-long] => [-gem] [+long] / @V _
   Then:
   @V&[-long] @C&[+gem] => [+long] [-gem]
+  Then:
+  @C&[+gem] => [-gem]
 
 
 
@@ -270,9 +272,10 @@ funnythree:
 weightidea-setup:
   @V&[-long] => [+heavy] / _ @C {@C, $}
 weightidea @V:
-  [+long]  [+heavy] [+long]  => [-long] [+long] [+long]  / _ [-long -heavy]
-  [+long]  [+long]  [+heavy] => [+long] [-long] [+long]  / _ [-long -heavy]
+  [+long]  [+heavy] [+long]  => [-long] [+long] [+long]  / _ [-long]
+  [+long]  [+long]  [+heavy] => [+long] [-long] [+long]  / _ {[-long -heavy], $}
   [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / [-long -heavy] _
+  [+long]  [+heavy] [+heavy] => [-long] [+long] [+heavy] # / ???
 weightidea-setdown:
   [+heavy] => [-heavy]  
 
