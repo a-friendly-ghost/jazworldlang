@@ -82,17 +82,11 @@ whentheglottalfricativesayssorrycallthathapology:
 # update : it might be needed for regularisation
 # update : it is needed for regularisation !
 epenthetichmaybequestionmark:
- * => h / [+rootconso] @V _ a [+rootconso] # consider changing to x ?
- * => j / [+rootconso] @V _ e [+rootconso]
- * => j / [+rootconso] @V _ i [+rootconso]
- * => w / [+rootconso] @V _ o [+rootconso]
- * => w / [+rootconso] @V _ u [+rootconso]
-
-vowelhiatusfix:
-  @V&[+stress] @V => @V *
-  @V @V&[+stress] => * @V
-  Then:
-  @V @V => @V *
+ * => h / @V _ a # consider changing to x ?
+ * => j / @V _ e
+ * => j / @V _ i
+ * => w / @V _ o
+ * => w / @V _ u
 
 more-s:
   {x} => ʃ / _ {i, e}
@@ -205,7 +199,7 @@ forwardsuperumlaut @V:
   {u, ʊ, o, ɔ, a} => {y, ʏ, ø, œ, æ} / {i, ɪ}&[+stress] @V* _
 
 twoandahalfheightharmonies @V:
-  {ε, ɔ} => {e, o} / {_ @V* {a, ɑ, e, o}&[+stress], {a, ɑ, e, o}&[+stress] @V* _} # ε here is æ
+  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}&[+stress], {a, ɑ, e, o}&[+stress] @V* _} # ε here is æ
   a => æ / {_ @V* {ε, ɔ, æ, ꜵ}&[+stress], {ε, ɔ, æ, ꜵ}&[+stress] @V* _}
   ɑ => ꜵ / {_ @V* {ε, ɔ, æ, ꜵ}&[+stress], {ε, ɔ, æ, ꜵ}&[+stress] @V* _}
 
@@ -223,7 +217,7 @@ backnessharmonytime @V:
   {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / {_ @V* {y, ʏ, ø, œ}&[+stress], {y, ʏ, ø, œ}&[+stress] @V* _}
 
 twoandahalfheightharmoniesfull @V rtl propagate:
-  {ε, ɔ} => {e, o} / {_ @V* {a, ɑ, e, o}, {a, ɑ, e, o} @V* _} # ε here is æ
+  {ε, ɔ} => {a, ɑ} / {_ @V* {a, ɑ, e, o}, {a, ɑ, e, o} @V* _} # ε here is æ
   a => æ / {_ @V* {ε, ɔ, æ, ꜵ}, {ε, ɔ, æ, ꜵ} @V* _}
   ɑ => ꜵ / {_ @V* {ε, ɔ, æ, ꜵ}, {ε, ɔ, æ, ꜵ} @V* _}
 
