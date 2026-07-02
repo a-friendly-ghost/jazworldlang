@@ -1,9 +1,8 @@
 Feature +aspirated
 Feature +gem
 Feature +long
-Feature weight(heavy, superheavy)
+Feature +heavy
 Feature (syllable) +stress
-Feature +stressed
 Feature +labialised
 
 Feature +rootconso
@@ -13,10 +12,8 @@ Diacritic ʰ [+aspirated]
 Diacritic ː (floating) [+gem]
 Diacritic ̄  (floating) [+long]
 Diacritic ˈ (before) [+stress]
-Diacritic ² (floating) [heavy]
-Diacritic ³ (floating) [superheavy]
+Diacritic ² (floating) [+heavy]
 Diacritic ʷ [+labialised]
-Diacritic ’ (floating) [+stressed]
 
 Diacritic ́  (floating) [+rootconso]
 Diacritic ̂  (floating) [+classconso]
@@ -40,19 +37,11 @@ Syllables:
 doubles cleanup:
   @C$1 $1 => [+gem] *
 
+stressfuckcleanup:
+  @C* [-stress] @C* => [-stress] [-stress] [-stress] / . _ .
+
 stress:
   <syl> => [+stress] / _ <syl> $
-
-stress2:
-  @V&[+stress] => [+stressed]
-
-stresscleanup cleanup:
-  <syl> => [-stress]
-  Then: @V&[+stressed] => [+stress]
-
-stressfuck cleanup:
-  @C* [-stress] @C* => [-stress] [-stress] [-stress] / . _ .
-  
 
 # perform dissimilation of root consonants here
 
@@ -66,11 +55,9 @@ nootherwayaboutit:
 
 meta:
   @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ @C // {$2 _, @C @C _}
-
-metatwo: # needed for noun-adj plurals to work
+meta2: # needed for noun-adj plurals to work
   @V$1 @C$2 @V$3 @C$4 => $2 $1 $4 $3 / @V @C&[-gem] _ @C // {$2 _, @C @C _}
-
-metathree: # this might fix 3 conso roots ??
+meta3: # this might fix 3 conso roots ??
   @V&[+stress]$1 @C$2 => $2 $1 / @C&[-gem] _ // {$2 _, @C @C _}
 
 #vowellossiguess ltr:
@@ -82,6 +69,9 @@ whentheglottalfricativesayssorrycallthathapology:
   Then: @V @C&[-rootconso]$1 => [+long] * / $1&[-rootconso] @V? @C? _
   #Then: # needed for noun-adj plurals to work
   #@C&[+rootconso]$1 @V$2 $1 @V => @C [+long] * * / _ @C 
+
+justthrowingstuffoutthere:
+  @V => * / <syl>&[+stress] @C _ @C $
 
 # oh you can also do any sound changes to do with changing how common different sounds are here
 # bc all forms of a word will have the root in the exact same shape at this point,
@@ -117,6 +107,7 @@ toomanysamevowelfix @V ltr:
   {a, e, i, o, u}$1 => {e, a, e, a, o} / $1 _ $1
 
 
+
 transfucknologisation:
   @V [+gem] => [+long] [-gem]
 
@@ -130,6 +121,9 @@ okayfuckthisisgonnabedifficulttofigureout:
 justanaestheticthing:
   @V&[+long] [+rootconso] (@C?)$1 @V&[-long] => [-long] [+rootconso] $1 [+long] / $ _ // _ @C* [+long] @C* [+long]
 
+epentheticemaybequestionmark:
+  * => e / @C _ @C $
+
 metamoreaintthatthewordforyourpartnerspartner:
   @V$1 @C$2 @C$3 => $2 $1 $3 / $ _
 
@@ -142,7 +136,6 @@ hebrewstyleconditionalconsos:
   r => l // @V _ @V
 #  {k, x} => {kʷ, xʷ} / _ {u, o}
 
-
 stressreset:
   [+stress] => [-stress]
 
@@ -153,21 +146,16 @@ annoying-fucking cleanup:
   <syl>&[+stress] => [-stress] / <syl>&[+stress] _
 
 setup:
-  @V => [heavy] / _ @C @C
+  @V => [+heavy] / _ @C @C
 longvowelsorcodaspullstressback @V:
   [+long -stress] [-long +stress] => [+stress] [-stress]
-  Else: [-stress heavy] [+stress] => [+stress] [-stress]
+  Else: [-stress +heavy] [+stress] => [+stress] [-stress]
 setdown:
-  [heavy] => [*weight]
+  [+heavy] => [-heavy]
 
 vowellossagain ltr:
   @V&[-long -stress] => * / @C _ @C&[-gem] // {{@C, $} @C _, _ @C {@C, $}}
 
-justthrowingstuffoutthere:
-  @V => * / @V&[+stress] @C _ @C $
-
-epentheticemaybequestionmark:
-  * => e / @C _ @C $
 
 # harmony time !!
 
@@ -339,22 +327,20 @@ funnytwo:
 # $V̄CVCC<syl><syl> → VCV̄CC ...
 
 funnythree:
-  @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $}
+  @V&[-long] @C$1 @V&[+long] @C$2 @V&[-long] => [+long] $1 [-long] $2 [-long] / _ @C {@C, $} // $ @C _
 # plaintext description of this change :
 # <short, open syl> <long, open syl> <short, closed syl> → <long, open> <short open> ...
 
 weightidea-setup:
-  @V&[-long] => [heavy] / _ @C {@C, $}
-  @V&[+long] => [superheavy] / _ @C {@C, $}
+  @V&[-long] => [+heavy] / _ @C {@C, $}
 weightidea @V:
-  [+long *weight] [heavy]         [+long *weight] => [-long] [+long] [+long]  / _ [-long]
-  [+long *weight] [+long *weight] [heavy]         => [+long] [-long] [+long]  / _ {[-long !heavy], $}
-  [heavy]         [+long *weight] [heavy]         => [+long] [-long] [heavy]  / [-long !heavy] _
-  [+long *weight] [heavy]         [heavy]         => [-long] [+long] [heavy]  # / ???
-  [heavy]         [+long *weight] [heavy]         => [+long] [-long] [heavy]  / _ $ # might be other environments too
+  [+long]  [+heavy] [+long]  => [-long] [+long] [+long]  / _ [-long]
+  [+long]  [+long]  [+heavy] => [+long] [-long] [+long]  / _ {[-long -heavy], $}
+  [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / [-long -heavy] _
+  [+long]  [+heavy] [+heavy] => [-long] [+long] [+heavy] # / ???
+  [+heavy] [+long]  [+heavy] => [+long] [-long] [+heavy] / _ $ # might be other environments too
 weightidea-setdown:
-  [heavy] => [*weight]  
-  [superheavy] => [*weight]
+  [+heavy] => [-heavy]  
 
 
 Syllables:
