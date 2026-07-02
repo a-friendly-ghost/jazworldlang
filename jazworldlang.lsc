@@ -247,10 +247,10 @@ twoandahalfheightharmoniesfull @V rtl propagate:
   a => æ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
   ɑ => ꜵ / {_ @V* {æ, ꜵ}, {æ, ꜵ} @V* _}
 
-  a => æ / {_ @V* {i, y, u}, {i, y, u} @V* _}
-  ɑ => ꜵ / {_ @V* {i, y, u}, {i, y, u} @V* _}
+  a => æ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
+  ɑ => ꜵ / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
 
-  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}, {i, y, u, ε, æ, ꜵ} @V* _} // {_ @V* {e, ø, o}, {e, ø, o} @V* _} # prevents endless loops of propagate
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u, ε, æ, ꜵ}, {i, y, u, ε, æ, ꜵ} @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
   
 bwomp:
