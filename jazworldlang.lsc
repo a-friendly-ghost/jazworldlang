@@ -62,6 +62,7 @@ meta:
 
 whentheglottalfricativesayssorrycallthathapology:
   @V @C&[+rootconso]$1 => [+long] * / $1&[+rootconso] @V? @C? _ // _ $
+  # can remove second one if needed ↓
   Then: @V @C&[-rootconso]$1 => [+long] * / $1&[-rootconso] @V? @C? _
 
 # oh you can also do any sound changes to do with changing how common different sounds are here
@@ -167,6 +168,10 @@ tensenessharmonytime @V:
   @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
   @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
 
+backnessharmonytime @V:
+  {y, ʏ, ø, œ} => {u, ʊ, o, ɔ} / {_ @V* {u, ʊ, o, ɔ}&[+stress], {u, ʊ, o, ɔ}&[+stress] @V* _}
+  {u, ʊ, o, ɔ} => {y, ʏ, ø, œ} / {_ @V* {y, ʏ, ø, œ}&[+stress], {y, ʏ, ø, œ}&[+stress] @V* _}
+
 twoandahalfheightharmoniesfull @V rtl:
   {ε, ɔ} => {a, ɑ} / {_ @V* a, a @V* _}
   a => ε / {_ @V* {ε, ɔ}, {ε, ɔ} @V* _}
@@ -176,6 +181,11 @@ twoandahalfheightharmoniesfull @V rtl:
 tensenessharmonytimefull @V rtl:
   @lax   => @tense / {_ @V* @tense, @tense @V* _}
   @tense => @lax   / {_ @V* @lax,   @lax   @V* _}
+
+# prev applies to tense and lax for variety, but actual backness harmony applies only to tenses
+backnessharmonytimefull @V rtl:
+  {y, ø} => {u, o} / {_ @V* {u, o}, {u, o} @V* _}
+  {u, o} => {y, ø} / {_ @V* {y, ø}, {y, ø} @V* _}
   
 romanizer-italic:
   [+rootconso] => [-rootconso]
