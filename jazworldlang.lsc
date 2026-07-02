@@ -18,7 +18,7 @@ Diacritic ʷ [+labialised]
 Diacritic ́  (floating) [+rootconso]
 Diacritic ̂  (floating) [+classconso]
 
-Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ, v}
+Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f, ʃ, v, ʒ}
 Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
 
 Class tense {a, ɑ, e, i, o, u, y, ø}
@@ -77,6 +77,10 @@ idkifthisisagoodidea:
 
 more-ch:
   {t, tʰ} => {č, čʰ} / _ {i, e}
+
+too-much-d:
+  d => n / {_ @C, @C _}
+  d&[+rootconso] => n
 
 
 
@@ -221,7 +225,7 @@ lengthisback:
 # all consonant shifts put here temporarily. TBD when they actually happen.
 
 misc:
-  {b, ŋ, w, j} => {p, n, v, ʃ}
+  {b, ŋ, w, j} => {p, n, p, ʃ}
 
 f-stuff-aintthatthenameofthatcanceledvalvegame:
   {pʰ, ɸ} => {f, v}
@@ -235,6 +239,7 @@ theseonesdontfricatelol:
 
 thingy:
   ʃ => č
+  ʒ => c
 
 theheningandqening:
   {x, xʷ, χ, q} => {h, hʷ, h, k}
@@ -272,7 +277,7 @@ funnythree:
   # (honestly a bunch of long syllables in a row is fine too. i just dislike when
   #  there's just a few, but they aren't alternating)
   # but we only want to move long vowels at most one syllable in either direction
-
+  # TODO : decide how much this is necessary and how much u wanna do it
   
 
 
@@ -282,3 +287,12 @@ Syllables:
 finalp:
   [+rootconso] => [-rootconso]
   Then: [+classconso] => [-classconso]
+
+# for outputting words for frequency analysis only
+doubles:
+  off
+freq:
+  kʷ => q
+  hʷ => w
+  @C&[+gem]$1 * => $1 $1
+  Then: [+gem] => [-gem] 
