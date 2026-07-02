@@ -11,7 +11,7 @@ Diacritic ˈ (before) [+stress]
 Diacritic ² (floating) [+heavy]
 
 Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h}
-Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ}
+Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
 
 Class tense {a, ɑ, e, i, o, u, y, ø}
 Class lax   {ə, ə, ε, ɪ, ɔ, ʊ, ʏ, œ}
@@ -20,6 +20,11 @@ Syllables:
   @C* @V // _ @C @C
   @C* @V @C / _ @C
   @C* @V @C* / _ $
+
+#what the fuck is this rule for i do not remember
+#all it does is break everything
+#penis:
+#  @C => * / @C @V _ {$, .}
 
 doubles cleanup:
   @C$1 $1 => [+gem] *
@@ -42,7 +47,6 @@ meta:
 #vowellossiguess ltr:
 #  @V => * / @C$1 _ @C // {@C @C _, _ @C @C, _ $1}
 
-# dunno if im keeping the lengthening in these. feels a little transparent that it came from redup originally
 whentheglottalfricativesayssorrycallthathapology:
   @V @C$1 => [+long] * / $1 @V? @C? _ // _ $
 
@@ -105,13 +109,22 @@ umlaut @V:
 twoandahalfheightharmonies @V:
   {ε, ɔ} => {a, ɑ} / {_ @V* a&[+stress], a&[+stress] @V* _}
   a => ε / {_ @V* {ε, ɔ}&[+stress], {ε, ɔ}&[+stress] @V* _}
-  Then:
   {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}&[+stress], {i, y, u}&[+stress] @V* _}
   {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}&[+stress], {e, ø, o}&[+stress] @V* _}
   
 tensenessharmonytime @V:
   @lax   => @tense / {_ @V* @tense&[+stress], @tense&[+stress] @V* _}
   @tense => @lax   / {_ @V* @lax&[+stress],   @lax&[+stress]   @V* _}
+
+twoandahalfheightharmoniesfull @V rtl:
+  {ε, ɔ} => {a, ɑ} / {_ @V* a, a @V* _}
+  a => ε / {_ @V* {ε, ɔ}, {ε, ɔ} @V* _}
+  {e, ø, o} => {i, y, u} / {_ @V* {i, y, u}, {i, y, u} @V* _}
+  {i, y, u} => {e, ø, o} / {_ @V* {e, ø, o}, {e, ø, o} @V* _}
+  
+tensenessharmonytimefull @V rtl:
+  @lax   => @tense / {_ @V* @tense, @tense @V* _}
+  @tense => @lax   / {_ @V* @lax,   @lax   @V* _}
   
 romanizer-italic:
   unchanged
@@ -124,3 +137,5 @@ lengthisback:
 
 
 
+Syllables:
+  clear
