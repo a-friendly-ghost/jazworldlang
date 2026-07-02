@@ -3,14 +3,20 @@ Feature +gem
 Feature +long
 Feature +heavy
 Feature (syllable) +stress
+Feature +labialised
+
+Feature +rootconso
 
 Diacritic ʰ [+aspirated]
 Diacritic ː (floating) [+gem]
 Diacritic ̄  (floating) [+long]
 Diacritic ˈ (before) [+stress]
 Diacritic ² (floating) [+heavy]
+Diacritic ʷ [+labialised]
 
-Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h}
+Diacritic ́  (floating) [+rootconso]
+
+Class C {p, t, k, q, pʰ, tʰ, kʰ, b, d, c, č, cʰ, čʰ, ɸ, s, x, χ, m, n, ŋ, w, l, r, j, h, kʷ, xʷ, h, hʷ, f}
 Class V {a, e, i, o, u, ə, ε, ɪ, ɔ, ʊ, y, ʏ, ø, œ, ɑ}
 
 Class tense {a, ɑ, e, i, o, u, y, ø}
@@ -134,6 +140,9 @@ tensenessharmonytimefull @V rtl:
 romanizer-italic:
   unchanged
 
+thisneedstohappenhereoops:
+  {k, x} => {kʷ, xʷ} / _ {ɑ, y, u, o, ø, ɔ, ʊ, ʏ, œ}
+
 greatvowelshift:
   {a, ɑ, i, y, u, e, o, ø, ə, ε, ɪ, ɔ, ʊ, ʏ, œ} => {a, a, e, i, u, i, u, o, a, e, e, o, o, u, o}
 
@@ -142,5 +151,30 @@ lengthisback:
 
 
 
+# all consonant shifts put here temporarily. TBD when they actually happen.
+
+misc:
+  {b, ŋ} => {p, n}
+
+f-stuff-aintthatthenameofthatcanceledvalvegame:
+  {pʰ, ɸ} => f
+
+theheningandqening:
+  {x, xʷ, χ, q} => {h, hʷ, h, k}
+
+nuhuhnotallowed:
+  [+labialised] => [-labialised] / _ @C
+
+hebrewstyleconditionalconsos:
+  {p, t, l} => {f, d, r} / {@V, $} _ @V
+
+solidifyinroots:
+  {f, d, r, kʷ, hʷ}&[+rootconso] => {p, t, l, k, h} // {@V, $} _ @V
+
+
+
 Syllables:
   clear
+
+finalp:
+  [+rootconso] => [-rootconso]
